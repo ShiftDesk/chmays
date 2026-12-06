@@ -36,6 +36,31 @@
   .cp-cloth.is-held {
     cursor: grabbing;
   }
+  .cp-cloth.is-link {
+    cursor: pointer;
+  }
+  .cp-go {
+    position: absolute;
+    left: 50%;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 200%);
+    opacity: 0;
+    z-index: 2;
+    padding: 12px 26px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #00f0ff, #7000ff);
+    color: #000;
+    font: 700 14px/1 Inter, system-ui, sans-serif;
+    text-decoration: none;
+    pointer-events: none;
+  }
+  .cp-go:focus-visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
   .cp-still {
     position: absolute;
     left: 50%;
@@ -96,6 +121,7 @@
   <canvas class="cp-cloth" id="cpCloth" role="img"
           aria-label="chmays.app offer: I will give you 20% of the project when you make an app or website. More at chmays.app."></canvas>
   <img class="cp-still" id="cpStill" alt="I will give you 20% of the project when you make an app or website. More at chmays.app." decoding="async">
+  <a class="cp-go" id="cpGo" href="#referral">See the 20% offer →</a>
   <button class="cp-close" id="cpClose" type="button" aria-label="Close">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
       <path d="M6 6l12 12M18 6L6 18"></path>
@@ -110,11 +136,13 @@
     const DELAY_MS = 1500;               // wait before showing
     const REPEAT_DAYS = 7;               // show again after this many days
     const STORAGE_KEY = "chmays_promo_seen";
+    const OFFER_TARGET = "#referral";    // section the chmays.app button scrolls to
 
     const overlay = document.getElementById("cpOverlay");
     const canvas = document.getElementById("cpCloth");
     const still = document.getElementById("cpStill");
     const closeBtn = document.getElementById("cpClose");
+    const goLink = document.getElementById("cpGo");
 
     // ---------- Show once per REPEAT_DAYS ----------
     function shouldShow() {
@@ -174,7 +202,28 @@
       }
     }
 
+    // Close the popup and glide down to the 20% section
+    function goToOffer() {
+      lastFocus = null;
+      closePopup();
+      setTimeout(() => {
+        const el = document.querySelector(OFFER_TARGET);
+        if (!el) return;
+        try {
+          if (typeof lenis !== "undefined" && lenis.scrollTo) {
+            lenis.scrollTo(el, { offset: -80, duration: 1.4 });
+            return;
+          }
+        } catch (_) {}
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
     closeBtn.addEventListener("click", closePopup);
+    goLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToOffer();
+    });
     document.addEventListener("keydown", (e) => {
       if (!isOpen) return;
       if (e.key === "Escape") {
@@ -182,7 +231,7 @@
         closePopup();
       } else if (e.key === "Tab") {
         e.preventDefault();
-        closeBtn.focus();
+        (document.activeElement === closeBtn ? goLink : closeBtn).focus();
       }
     });
     // Click on the dark area (no cloth image fallback)
@@ -194,7 +243,11 @@
       overlay.classList.add("no-cloth");
       if (!still.getAttribute("src")) still.src = IMAGE_URL;
     }
-    still.addEventListener("click", (e) => e.stopPropagation());
+    still.style.cursor = "pointer";
+    still.addEventListener("click", (e) => {
+      e.stopPropagation();
+      goToOffer();
+    });
 
     // ---------- Cloth (WebGL) ----------
     function initCloth() {
@@ -991,13 +1044,14 @@
       // ---------- Grab & drag ----------
       function clientToScreenUnits(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width - view.cx) * view.aspectRatio / view.zoom;
-        const y = (view.cy - (clientY - rect.top) / rect.height) / view.zoom;
+        // Same units as the projected cloth (zoom already included there)
+        const x = ((clientX - rect.left) / rect.width - view.cx) * view.aspectRatio;
+        const y = view.cy - (clientY - rect.top) / rect.height;
         return [x, y];
       }
 
       function pickPoint(sx, sy) {
-        const maxDist = CFG.grabRadius / view.zoom;
+        const maxDist = CFG.grabRadius;
         let best = null;
         let bestScore = Infinity;
         for (let i = 0; i < COUNT; i++) {
@@ -1049,8 +1103,17 @@
         canvas.classList.remove("is-held");
       }
 
+      // The "chmays.app" button area on the picture (fractions of the image)
+      function isLinkIndex(i) {
+        const u = (i % COLS) / (COLS - 1);
+        const imgY = 1 - Math.floor(i / COLS) / (ROWS - 1);
+        return u > 0.22 && u < 0.78 && imgY > 0.70 && imgY < 0.87;
+      }
+
       // Tap outside the cloth closes the popup
       let outsideDown = null;
+      // Quick tap on the button area opens the offer
+      let tapDown = null;
 
       canvas.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -1061,6 +1124,7 @@
           return;
         }
         outsideDown = null;
+        tapDown = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), index: hit.index };
         grab.active = true;
         grab.pointerId = e.pointerId;
         grab.index = hit.index;
@@ -1082,12 +1146,25 @@
           grab.screenX = sx;
           grab.screenY = sy;
         } else if (e.pointerType === "mouse" && !grab.active) {
-          canvas.classList.toggle("is-over", Boolean(pickPoint(sx, sy)));
+          const hit = pickPoint(sx, sy);
+          const onLink = Boolean(hit) && isLinkIndex(hit.index);
+          canvas.classList.toggle("is-link", onLink);
+          canvas.classList.toggle("is-over", Boolean(hit) && !onLink);
         }
       });
 
       canvas.addEventListener("pointerup", (e) => {
         if (e.pointerId === grab.pointerId) releaseGrab();
+        if (tapDown && tapDown.id === e.pointerId) {
+          const moved = Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y);
+          const quick = performance.now() - tapDown.t < 500;
+          const idx = tapDown.index;
+          tapDown = null;
+          if (moved < 8 && quick && isLinkIndex(idx)) {
+            goToOffer();
+            return;
+          }
+        }
         if (outsideDown && outsideDown.id === e.pointerId &&
             Math.hypot(e.clientX - outsideDown.x, e.clientY - outsideDown.y) < 8) {
           outsideDown = null;
@@ -1097,6 +1174,7 @@
       });
       canvas.addEventListener("pointercancel", (e) => {
         outsideDown = null;
+        tapDown = null;
         if (e.pointerId === grab.pointerId) releaseGrab();
       });
       canvas.addEventListener("lostpointercapture", releaseGrab);
