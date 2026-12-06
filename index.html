@@ -1467,7 +1467,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
     // ---------- Settings ----------
     const IMAGE_URL = "promo.png";       // your picture, uploaded next to this page
     const DELAY_MS = 1500;               // wait before showing
-    const REPEAT_DAYS = 7;               // show again after this many days
+    const REPEAT_DAYS = 0;               // 0 = show on every page load / refresh
     const STORAGE_KEY = "chmays_promo_seen";
     const OFFER_TARGET = "#offer";    // section the chmays.app button scrolls to
 
@@ -1480,6 +1480,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
     // ---------- Show once per REPEAT_DAYS ----------
     function shouldShow() {
       if (/[?&]promo\b/.test(location.search)) return true;
+      if (REPEAT_DAYS <= 0) return true;
       try {
         const last = Number(localStorage.getItem(STORAGE_KEY) || 0);
         if (last && Date.now() - last < REPEAT_DAYS * 86400000) return false;
