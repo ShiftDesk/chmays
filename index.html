@@ -1512,7 +1512,6 @@ document.querySelectorAll('.mmlink').forEach(a => {
       try {
         if (typeof lenis !== "undefined" && lenis.stop) lenis.stop(); // pause smooth scroll
       } catch (_) {}
-      if (!cloth) cloth = initCloth();
       if (cloth) cloth.start();
       closeBtn.focus({ preventScroll: true });
       markSeen();
@@ -1584,7 +1583,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
     });
 
     // ---------- Cloth (WebGL) ----------
-    function initCloth() {
+    function initCloth(img) {
       const gl = canvas.getContext("webgl", {
         alpha: true,
         antialias: true,
@@ -2337,16 +2336,15 @@ document.querySelectorAll('.mmlink').forEach(a => {
         render();
       });
 
-      // ---------- Load your picture ----------
-      const img = new Image();
-      img.onload = () => {
+      // ---------- Put your picture on the cloth (already loaded) ----------
+      function uploadPicture(pic) {
         // Copy into a power-of-two canvas so mipmaps work everywhere (sharper text)
         const pot = document.createElement("canvas");
         pot.width = 2048;
         pot.height = 1024;
         const ctx = pot.getContext("2d");
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(img, 0, 0, pot.width, pot.height);
+        ctx.drawImage(pic, 0, 0, pot.width, pot.height);
         gl.bindTexture(gl.TEXTURE_2D, clothTex);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pot);
@@ -2363,12 +2361,9 @@ document.querySelectorAll('.mmlink').forEach(a => {
           gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, maxAniso));
         }
         hasTex = 1.0;
-        render();
-      };
-      img.onerror = () => {
-        fallback();
-      };
-      img.src = IMAGE_URL;
+      }
+      uploadPicture(img);
+      render();
 
       canvas.addEventListener("webglcontextlost", (e) => {
         e.preventDefault();
@@ -2553,9 +2548,32 @@ document.querySelectorAll('.mmlink').forEach(a => {
 
     // ---------- Go ----------
     if (shouldShow()) {
-      const begin = () => setTimeout(openPopup, DELAY_MS);
-      if (document.readyState === "complete") begin();
-      else window.addEventListener("load", begin, { once: true });
+      // 1. Start loading the picture straight away
+      const picReady = new Promise((resolve, reject) => {
+        const pic = new Image();
+        pic.decoding = "async";
+        pic.onload = () => {
+          const done = () => resolve(pic);
+          if (pic.decode) pic.decode().then(done, done);
+          else done();
+        };
+        pic.onerror = reject;
+        pic.src = IMAGE_URL;
+      });
+      // 2. Wait for the page and the delay
+      const pageReady = new Promise((resolve) => {
+        const begin = () => setTimeout(resolve, DELAY_MS);
+        if (document.readyState === "complete") begin();
+        else window.addEventListener("load", begin, { once: true });
+      });
+      // 3. Build the cloth with the picture already on it, then show it
+      Promise.all([picReady, pageReady]).then(([pic]) => {
+        cloth = initCloth(pic);   // null = no WebGL, plain picture is shown instead
+        if (!cloth) fallback();
+        openPopup();
+      }).catch(() => {
+        // Picture missing: don't show an empty popup
+      });
     }
   })();
 </script>
