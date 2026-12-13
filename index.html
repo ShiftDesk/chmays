@@ -491,6 +491,124 @@ footer{
   .htitle{letter-spacing:-2px}
 }
 </style>
+<style>
+/* ═══════════ LIGHT THEME — sections below the hero ═══════════
+   Hero + footer stay dark. Everything else is light with dark text. */
+:root{--lt-ink:#0f172a;--lt-ink2:#475569;--lt-ink3:#64748b;--lt-line:rgba(15,23,42,.10);--lt-acc:#0891b2;--lt-acc2:#6d28d9}
+
+/* custom cursor must be visible on light AND dark */
+#cur-dot,#cur-ring{mix-blend-mode:difference}
+body:has(a:hover) #cur-dot,body:has(button:hover) #cur-dot{background:#fff}
+body:has(a:hover) #cur-ring,body:has(button:hover) #cur-ring{border-color:rgba(255,255,255,.7)}
+
+/* section backgrounds: alternate soft grey / white */
+html body section.lt{color:var(--lt-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+html body #about,html body #services,html body #offer{background:#f3f6fb}
+html body #apps,html body #agent,html body #contact{background:#ffffff}
+
+/* headings + intro text */
+.lt .slabel{color:var(--lt-acc)}
+.lt .stitle{color:var(--lt-ink)}
+.lt .ssub{color:var(--lt-ink2)}
+.lt .gr,.lt .snum,.lt .rf-num{background:linear-gradient(135deg,#0891b2,#6d28d9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* cards */
+.lt .bio,.lt .stc,.lt .apc,.lt .svc,.lt .cti,.lt .ctf,.lt .rf-card,.lt .rf-box{
+  background:#fff;border:1px solid var(--lt-line);border-top-color:var(--lt-line);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px rgba(15,23,42,.06);
+}
+.lt .bio::before,.lt .stc::before,.lt .apc::before,.lt .svc::before,.lt .cti::before,.lt .ctf::before,.lt .apc::after{display:none}
+.lt .stc:hover{border-color:rgba(8,145,178,.35);box-shadow:0 14px 34px rgba(8,145,178,.12)}
+.lt .apc:hover{border-color:rgba(8,145,178,.3);box-shadow:0 22px 48px rgba(15,23,42,.12)}
+.lt .svc:hover{border-color:rgba(8,145,178,.3);box-shadow:0 22px 48px rgba(15,23,42,.12)}
+.lt .rf-card:hover{border-color:rgba(8,145,178,.3);box-shadow:0 22px 48px rgba(15,23,42,.12)}
+.lt .apic{box-shadow:0 6px 16px rgba(15,23,42,.14)}
+
+/* body text inside cards */
+.lt .bio p,.lt .apc p,.lt .svc p,.lt .rf-card p,.lt .rf-faq p{color:var(--lt-ink2)}
+.lt .slb{color:var(--lt-ink3)}
+.lt .ci{color:var(--lt-ink);border-bottom-color:var(--lt-line)}
+.lt .ci:hover{color:var(--lt-acc)}
+.lt .ci p{color:var(--lt-ink3)}
+.lt .rf-list li{color:var(--lt-ink2)}
+.lt .rf-list li span{background:rgba(8,145,178,.12);color:var(--lt-acc)}
+.lt .rf-faq details{border-bottom-color:var(--lt-line)}
+.lt .rf-faq summary::after{color:var(--lt-acc)}
+
+/* skill chips */
+.lt .sk{background:#f1f5f9;border-color:var(--lt-line);color:var(--lt-ink2)}
+.lt .sk:hover{color:var(--lt-acc);border-color:rgba(8,145,178,.4);background:rgba(8,145,178,.08);box-shadow:none}
+
+/* app tags */
+.lt .ti{background:rgba(8,145,178,.10);color:#0e7490;border-color:rgba(8,145,178,.25)}
+.lt .tw{background:rgba(109,40,217,.08);color:#6d28d9;border-color:rgba(109,40,217,.22)}
+.lt .ta{background:rgba(5,150,105,.10);color:#047857;border-color:rgba(5,150,105,.25)}
+.lt .tk{background:rgba(219,39,119,.08);color:#be185d;border-color:rgba(219,39,119,.22)}
+
+/* App Store link button */
+.lt .apl{color:#0e7490;border-color:rgba(8,145,178,.35);background:rgba(8,145,178,.07)}
+.lt .apl:hover{background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.6);box-shadow:0 6px 18px rgba(8,145,178,.2)}
+
+/* buttons on light */
+.lt .btn-o{background:#fff;color:var(--lt-ink);border-color:rgba(15,23,42,.18);backdrop-filter:none}
+.lt .btn-o:hover{background:#f1f5f9;border-color:rgba(15,23,42,.3)}
+.lt .btn-g,.lt .sbtn{box-shadow:0 10px 28px rgba(109,40,217,.25)}
+.lt .btn-g:hover,.lt .sbtn:hover{box-shadow:0 14px 36px rgba(109,40,217,.38)}
+
+/* contact form */
+.lt .fg label{color:var(--lt-ink3)}
+.lt .fg input,.lt .fg textarea,.lt .rf-form select{background:#f8fafc;border-color:rgba(15,23,42,.14);color:var(--lt-ink)}
+.lt .fg input::placeholder,.lt .fg textarea::placeholder{color:#94a3b8}
+.lt .fg input:focus,.lt .fg textarea:focus,.lt .rf-form select:focus{border-color:rgba(8,145,178,.6);background:#fff;box-shadow:0 0 0 3px rgba(8,145,178,.14)}
+.lt .rf-form select option{background:#fff;color:var(--lt-ink)}
+
+/* special offer block */
+.lt .rf-lang{background:#e8edf5;border-color:var(--lt-line)}
+.lt .rf-lang button{color:var(--lt-ink2)}
+.lt .rf-lang button.on{color:#fff;background:linear-gradient(135deg,#0891b2,#6d28d9)}
+.lt .rf-exc{background:rgba(8,145,178,.07);border-color:rgba(8,145,178,.22)}
+.lt .rf-exc:nth-child(2){background:rgba(109,40,217,.06);border-color:rgba(109,40,217,.22)}
+.lt .rf-exc:nth-child(3){background:rgba(5,150,105,.07);border-color:rgba(5,150,105,.24)}
+.lt .rf-exl,.lt .rf-exe{color:var(--lt-ink3)}
+.lt .rf-was,.lt .rf-was s{color:var(--lt-ink3)}
+.lt .rf-exv{color:#0e7490}
+.lt .rf-exc:nth-child(2) .rf-exv{color:#6d28d9}
+.lt .rf-exc:nth-child(3) .rf-exv{color:#047857}
+.lt .rf-exv small{color:var(--lt-ink3)}
+.lt .rf-save{background:rgba(15,23,42,.07);color:var(--lt-ink)}
+.lt .rf-note{color:var(--lt-ink3)}
+
+/* inline-styled blocks (pricing cards, AI agent packages) */
+.lt [style*="color:#fff"]{color:var(--lt-ink)!important}
+.lt [style*="color:rgba(255,255,255,0.8)"]{color:#334155!important}
+.lt [style*="color:rgba(255,255,255,0.55)"],.lt [style*="color:rgba(255,255,255,0.5)"]{color:var(--lt-ink2)!important}
+.lt [style*="color:rgba(255,255,255,0.45)"],.lt [style*="color:rgba(255,255,255,0.4)"],.lt [style*="color:rgba(255,255,255,0.35)"],.lt [style*="color:rgba(255,255,255,0.3)"]{color:var(--lt-ink3)!important}
+.lt [style*="color:#00f0ff"]{color:#0e7490!important}
+.lt [style*="color:#00ffaa"]{color:#047857!important}
+.lt [style*="color:#ff007a"]{color:#be185d!important}
+.lt [style*="color:#7000ff"]{color:#6d28d9!important}
+.lt [style*="color:#FFA500"]{color:#c2410c!important}
+.lt [style*="background:rgba(255,255,255,0.04)"],.lt [style*="background:rgba(255,255,255,0.03)"]{background:#fff!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 30px rgba(15,23,42,.06)}
+.lt [style*="border:1px solid rgba(255,255,255"]{border-color:var(--lt-line)!important}
+.lt [style*="background:rgba(112,0,255,0.08)"][style*="border-radius:18px"]{background:#f5f0ff!important}
+.lt [style*="background:rgba(255,165,0,0.06)"]{background:#fff7ed!important}
+.lt [style*="background:rgba(255,165,0,0.12)"]{background:#ffedd5!important}
+.lt [style*="background:rgba(0,240,255,0.05)"],.lt [style*="background:rgba(0,240,255,0.06)"]{background:rgba(8,145,178,.07)!important}
+.lt [style*="background:rgba(112,0,255,0.05)"]{background:rgba(109,40,217,.06)!important}
+.lt [style*="background:rgba(0,255,170,0.05)"]{background:rgba(5,150,105,.07)!important}
+.lt [style*="background:rgba(255,0,122,0.05)"]{background:rgba(219,39,119,.06)!important}
+
+/* the last paragraph under the form: "Message goes directly to …" */
+.lt [style*="color:#00f0ff"]{color:#0e7490!important}
+
+/* fixes after preview */
+.lt [style*="color:rgba(255,255,255,0.6"],.lt [style*="color:rgba(255,255,255,0.7"],.lt [style*="color:rgba(255,255,255,0.58"],.lt [style*="color:rgba(255,255,255,0.52"]{color:var(--lt-ink2)!important}
+.lt a.btn-o,.lt a.btn-g{text-decoration:none}
+.lt a.btn-g{color:#fff}
+.lt .shd.center .ssub{margin:0 auto 64px}
+.lt #offer .ssub,.lt .rf-big+.stitle+.ssub{margin-bottom:56px}
+</style>
 </head>
 <body>
 <div id="cur-dot"></div>
@@ -552,7 +670,7 @@ footer{
 </section>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" class="lt">
   <div class="wrap">
     <div class="shd rv"><span class="slabel">About</span><h2 class="stitle">Who I Am</h2></div>
     <div class="ag">
@@ -575,7 +693,7 @@ footer{
 </section>
 
 <!-- APPS -->
-<section id="apps">
+<section id="apps" class="lt">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Portfolio</span><h2 class="stitle">Apps I've Built</h2><p class="ssub">From restaurant SaaS to GPS trackers, fitness apps, and AI-powered wine scanners — all built and shipped solo.</p></div>
     <div class="apg">
@@ -691,7 +809,7 @@ footer{
 </section>
 
 <!-- SERVICES -->
-<section id="services">
+<section id="services" class="lt">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Services</span><h2 class="stitle">What I Can Build</h2><p class="ssub">23 published apps on the App Store, built independently end-to-end. Available for freelance work — fixed price or hourly.</p></div>
     <div class="svg">
@@ -759,7 +877,7 @@ footer{
 </section>
 
 <!-- AI AGENT -->
-<section id="agent">
+<section id="agent" class="lt">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">AI Agent</span><h2 class="stitle">Your Business Can Have Its Own AI Agent</h2><p class="ssub">An AI assistant built specifically for your business. It chats with customers, remembers important details, handles reminders, answers calls, and sends SMS — 24/7, in any language.</p></div>
 
@@ -899,7 +1017,7 @@ footer{
   }
 </style>
 
-<section id="offer">
+<section id="offer" class="lt">
   <div class="wrap">
     <div class="shd center rv">
       <span class="slabel" style="display:block;text-align:center" data-t="label">Special offer</span>
@@ -1117,7 +1235,7 @@ footer{
 </script>
 
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" class="lt">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Contact</span><h2 class="stitle">Let's Build Something</h2><p class="ssub">Have a project in mind? Send a message and I'll get back to you within 24 hours.</p></div>
     <div class="ctg">
