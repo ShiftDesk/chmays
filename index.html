@@ -15,7 +15,7 @@
 html{overflow-x:hidden}
 body{
   font-family:'Inter',sans-serif;
-  background:#04040d;color:#fff;
+  background:#FAF7F5;color:#fff;
   overflow-x:hidden;cursor:none;
   -webkit-font-smoothing:antialiased;
 }
@@ -61,7 +61,7 @@ body::after{
 .vbg::after{
   content:'';position:absolute;inset:0;
   background:
-    linear-gradient(to bottom,rgba(4,4,13,0.55) 0%,rgba(4,4,13,0.25) 40%,rgba(4,4,13,0.88) 100%),
+    linear-gradient(to bottom,rgba(120,14,44,0.55) 0%,rgba(120,14,44,0.25) 40%,rgba(120,14,44,0.88) 100%),
     radial-gradient(ellipse 70% 60% at 80% 10%,rgba(112,0,255,0.12) 0%,transparent 70%),
     radial-gradient(ellipse 50% 70% at 10% 80%,rgba(0,240,255,0.08) 0%,transparent 70%);
 }
@@ -82,7 +82,7 @@ nav{
   transition:all .5s ease;
 }
 nav.scrolled{
-  background:rgba(4,4,13,0.88);
+  background:rgba(120,14,44,0.88);
   backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
   border-bottom:1px solid rgba(255,255,255,0.05);
   padding:16px 60px;
@@ -138,7 +138,7 @@ nav.scrolled{
   display:none;
   position:fixed;top:0;left:0;right:0;bottom:0;
   z-index:99;
-  background:rgba(4,4,13,0.97);
+  background:rgba(120,14,44,0.97);
   backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
   flex-direction:column;align-items:center;justify-content:center;
   gap:40px;
@@ -263,7 +263,7 @@ section{position:relative;z-index:2;padding:140px 60px}
 .shd.center .ssub{margin:0 auto}
 
 /* ── ABOUT ── */
-#about{background:rgba(4,4,13,0.72);backdrop-filter:blur(32px)}
+#about{background:rgba(120,14,44,0.72);backdrop-filter:blur(32px)}
 .ag{display:grid;grid-template-columns:1fr 370px;gap:28px}
 .bio{
   background:rgba(255,255,255,0.028);
@@ -311,7 +311,7 @@ section{position:relative;z-index:2;padding:140px 60px}
 .slb{font-size:11px;color:rgba(255,255,255,0.38);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:3px}
 
 /* ── APPS ── */
-#apps{background:rgba(4,4,13,0.45)}
+#apps{background:rgba(120,14,44,0.45)}
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .apc{
   background:rgba(255,255,255,0.028);
@@ -362,7 +362,7 @@ section{position:relative;z-index:2;padding:140px 60px}
 .apl:hover{gap:13px;background:rgba(0,240,255,0.14);border-color:rgba(0,240,255,0.6);box-shadow:0 0 20px rgba(0,240,255,0.2)}
 
 /* ── SERVICES ── */
-#services{background:rgba(4,4,13,0.72);backdrop-filter:blur(32px)}
+#services{background:rgba(120,14,44,0.72);backdrop-filter:blur(32px)}
 .svg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .svc{
   background:rgba(255,255,255,0.028);
@@ -383,8 +383,8 @@ section{position:relative;z-index:2;padding:140px 60px}
 .svc p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.72}
 
 /* ── CONTACT ── */
-#agent{background:rgba(4,4,13,0.60)}
-#contact{background:rgba(4,4,13,0.45)}
+#agent{background:rgba(120,14,44,0.60)}
+#contact{background:rgba(120,14,44,0.45)}
 .ctg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .cti{
   background:rgba(255,255,255,0.028);
@@ -494,7 +494,7 @@ footer{
 <style>
 /* ═══════════ LIGHT THEME — sections below the hero ═══════════
    Hero + footer stay dark. Everything else is light with dark text. */
-:root{--lt-ink:#0f172a;--lt-ink2:#475569;--lt-ink3:#64748b;--lt-line:rgba(15,23,42,.10);--lt-acc:#0891b2;--lt-acc2:#6d28d9}
+:root{--lt-ink:#2b2527;--lt-ink2:#5b5155;--lt-ink3:#7a6e72;--lt-line:rgba(43,37,39,.10);--lt-acc:#be123c;--lt-acc2:#e11d48}
 
 /* custom cursor must be visible on light AND dark */
 #cur-dot,#cur-ring{mix-blend-mode:difference}
@@ -503,27 +503,27 @@ body:has(a:hover) #cur-ring,body:has(button:hover) #cur-ring{border-color:rgba(2
 
 /* section backgrounds: alternate soft grey / white */
 html body section.lt{color:var(--lt-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
-html body #about,html body #services,html body #offer{background:#f3f6fb}
-html body #apps,html body #agent,html body #contact{background:#ffffff}
+html body #about,html body #services,html body #offer,html body #agent{background:#FAF7F5}
+html body #apps,html body #contact{background:#ffffff}
 
 /* headings + intro text */
 .lt .slabel{color:var(--lt-acc)}
 .lt .stitle{color:var(--lt-ink)}
 .lt .ssub{color:var(--lt-ink2)}
-.lt .gr,.lt .snum,.lt .rf-num{background:linear-gradient(135deg,#0891b2,#6d28d9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lt .gr,.lt .snum,.lt .rf-num{background:linear-gradient(135deg,#be123c,#e11d48);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 /* cards */
 .lt .bio,.lt .stc,.lt .apc,.lt .svc,.lt .cti,.lt .ctf,.lt .rf-card,.lt .rf-box{
   background:#fff;border:1px solid var(--lt-line);border-top-color:var(--lt-line);
   backdrop-filter:none;-webkit-backdrop-filter:none;
-  box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px rgba(15,23,42,.06);
+  box-shadow:0 1px 2px rgba(43,37,39,.04),0 14px 34px rgba(43,37,39,.06);
 }
 .lt .bio::before,.lt .stc::before,.lt .apc::before,.lt .svc::before,.lt .cti::before,.lt .ctf::before,.lt .apc::after{display:none}
-.lt .stc:hover{border-color:rgba(8,145,178,.35);box-shadow:0 14px 34px rgba(8,145,178,.12)}
-.lt .apc:hover{border-color:rgba(8,145,178,.3);box-shadow:0 22px 48px rgba(15,23,42,.12)}
-.lt .svc:hover{border-color:rgba(8,145,178,.3);box-shadow:0 22px 48px rgba(15,23,42,.12)}
-.lt .rf-card:hover{border-color:rgba(8,145,178,.3);box-shadow:0 22px 48px rgba(15,23,42,.12)}
-.lt .apic{box-shadow:0 6px 16px rgba(15,23,42,.14)}
+.lt .stc:hover{border-color:rgba(190,18,60,.35);box-shadow:0 14px 34px rgba(190,18,60,.12)}
+.lt .apc:hover{border-color:rgba(190,18,60,.3);box-shadow:0 22px 48px rgba(43,37,39,.12)}
+.lt .svc:hover{border-color:rgba(190,18,60,.3);box-shadow:0 22px 48px rgba(43,37,39,.12)}
+.lt .rf-card:hover{border-color:rgba(190,18,60,.3);box-shadow:0 22px 48px rgba(43,37,39,.12)}
+.lt .apic{box-shadow:0 6px 16px rgba(43,37,39,.14)}
 
 /* body text inside cards */
 .lt .bio p,.lt .apc p,.lt .svc p,.lt .rf-card p,.lt .rf-faq p{color:var(--lt-ink2)}
@@ -532,75 +532,75 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 .lt .ci:hover{color:var(--lt-acc)}
 .lt .ci p{color:var(--lt-ink3)}
 .lt .rf-list li{color:var(--lt-ink2)}
-.lt .rf-list li span{background:rgba(8,145,178,.12);color:var(--lt-acc)}
+.lt .rf-list li span{background:rgba(190,18,60,.12);color:var(--lt-acc)}
 .lt .rf-faq details{border-bottom-color:var(--lt-line)}
 .lt .rf-faq summary::after{color:var(--lt-acc)}
 
 /* skill chips */
-.lt .sk{background:#f1f5f9;border-color:var(--lt-line);color:var(--lt-ink2)}
-.lt .sk:hover{color:var(--lt-acc);border-color:rgba(8,145,178,.4);background:rgba(8,145,178,.08);box-shadow:none}
+.lt .sk{background:#f5ece9;border-color:var(--lt-line);color:var(--lt-ink2)}
+.lt .sk:hover{color:var(--lt-acc);border-color:rgba(190,18,60,.4);background:rgba(190,18,60,.08);box-shadow:none}
 
 /* app tags */
-.lt .ti{background:rgba(8,145,178,.10);color:#0e7490;border-color:rgba(8,145,178,.25)}
-.lt .tw{background:rgba(109,40,217,.08);color:#6d28d9;border-color:rgba(109,40,217,.22)}
+.lt .ti{background:rgba(190,18,60,.10);color:#9f1239;border-color:rgba(190,18,60,.25)}
+.lt .tw{background:rgba(225,29,72,.08);color:#e11d48;border-color:rgba(225,29,72,.22)}
 .lt .ta{background:rgba(5,150,105,.10);color:#047857;border-color:rgba(5,150,105,.25)}
 .lt .tk{background:rgba(219,39,119,.08);color:#be185d;border-color:rgba(219,39,119,.22)}
 
 /* App Store link button */
-.lt .apl{color:#0e7490;border-color:rgba(8,145,178,.35);background:rgba(8,145,178,.07)}
-.lt .apl:hover{background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.6);box-shadow:0 6px 18px rgba(8,145,178,.2)}
+.lt .apl{color:#9f1239;border-color:rgba(190,18,60,.35);background:rgba(190,18,60,.07)}
+.lt .apl:hover{background:rgba(190,18,60,.15);border-color:rgba(190,18,60,.6);box-shadow:0 6px 18px rgba(190,18,60,.2)}
 
 /* buttons on light */
-.lt .btn-o{background:#fff;color:var(--lt-ink);border-color:rgba(15,23,42,.18);backdrop-filter:none}
-.lt .btn-o:hover{background:#f1f5f9;border-color:rgba(15,23,42,.3)}
-.lt .btn-g,.lt .sbtn{box-shadow:0 10px 28px rgba(109,40,217,.25)}
-.lt .btn-g:hover,.lt .sbtn:hover{box-shadow:0 14px 36px rgba(109,40,217,.38)}
+.lt .btn-o{background:#fff;color:var(--lt-ink);border-color:rgba(43,37,39,.18);backdrop-filter:none}
+.lt .btn-o:hover{background:#f5ece9;border-color:rgba(43,37,39,.3)}
+.lt .btn-g,.lt .sbtn{box-shadow:0 10px 28px rgba(225,29,72,.25)}
+.lt .btn-g:hover,.lt .sbtn:hover{box-shadow:0 14px 36px rgba(225,29,72,.38)}
 
 /* contact form */
 .lt .fg label{color:var(--lt-ink3)}
-.lt .fg input,.lt .fg textarea,.lt .rf-form select{background:#f8fafc;border-color:rgba(15,23,42,.14);color:var(--lt-ink)}
-.lt .fg input::placeholder,.lt .fg textarea::placeholder{color:#94a3b8}
-.lt .fg input:focus,.lt .fg textarea:focus,.lt .rf-form select:focus{border-color:rgba(8,145,178,.6);background:#fff;box-shadow:0 0 0 3px rgba(8,145,178,.14)}
+.lt .fg input,.lt .fg textarea,.lt .rf-form select{background:#fbf5f3;border-color:rgba(43,37,39,.14);color:var(--lt-ink)}
+.lt .fg input::placeholder,.lt .fg textarea::placeholder{color:#a99da1}
+.lt .fg input:focus,.lt .fg textarea:focus,.lt .rf-form select:focus{border-color:rgba(190,18,60,.6);background:#fff;box-shadow:0 0 0 3px rgba(190,18,60,.14)}
 .lt .rf-form select option{background:#fff;color:var(--lt-ink)}
 
 /* special offer block */
-.lt .rf-lang{background:#e8edf5;border-color:var(--lt-line)}
+.lt .rf-lang{background:#f0e6e3;border-color:var(--lt-line)}
 .lt .rf-lang button{color:var(--lt-ink2)}
-.lt .rf-lang button.on{color:#fff;background:linear-gradient(135deg,#0891b2,#6d28d9)}
-.lt .rf-exc{background:rgba(8,145,178,.07);border-color:rgba(8,145,178,.22)}
-.lt .rf-exc:nth-child(2){background:rgba(109,40,217,.06);border-color:rgba(109,40,217,.22)}
+.lt .rf-lang button.on{color:#fff;background:linear-gradient(135deg,#be123c,#e11d48)}
+.lt .rf-exc{background:rgba(190,18,60,.07);border-color:rgba(190,18,60,.22)}
+.lt .rf-exc:nth-child(2){background:rgba(225,29,72,.06);border-color:rgba(225,29,72,.22)}
 .lt .rf-exc:nth-child(3){background:rgba(5,150,105,.07);border-color:rgba(5,150,105,.24)}
 .lt .rf-exl,.lt .rf-exe{color:var(--lt-ink3)}
 .lt .rf-was,.lt .rf-was s{color:var(--lt-ink3)}
-.lt .rf-exv{color:#0e7490}
-.lt .rf-exc:nth-child(2) .rf-exv{color:#6d28d9}
+.lt .rf-exv{color:#9f1239}
+.lt .rf-exc:nth-child(2) .rf-exv{color:#e11d48}
 .lt .rf-exc:nth-child(3) .rf-exv{color:#047857}
 .lt .rf-exv small{color:var(--lt-ink3)}
-.lt .rf-save{background:rgba(15,23,42,.07);color:var(--lt-ink)}
+.lt .rf-save{background:rgba(43,37,39,.07);color:var(--lt-ink)}
 .lt .rf-note{color:var(--lt-ink3)}
 
 /* inline-styled blocks (pricing cards, AI agent packages) */
 .lt [style*="color:#fff"]{color:var(--lt-ink)!important}
-.lt [style*="color:rgba(255,255,255,0.8)"]{color:#334155!important}
+.lt [style*="color:rgba(255,255,255,0.8)"]{color:#3d3438!important}
 .lt [style*="color:rgba(255,255,255,0.55)"],.lt [style*="color:rgba(255,255,255,0.5)"]{color:var(--lt-ink2)!important}
 .lt [style*="color:rgba(255,255,255,0.45)"],.lt [style*="color:rgba(255,255,255,0.4)"],.lt [style*="color:rgba(255,255,255,0.35)"],.lt [style*="color:rgba(255,255,255,0.3)"]{color:var(--lt-ink3)!important}
-.lt [style*="color:#00f0ff"]{color:#0e7490!important}
+.lt [style*="color:#00f0ff"]{color:#9f1239!important}
 .lt [style*="color:#00ffaa"]{color:#047857!important}
 .lt [style*="color:#ff007a"]{color:#be185d!important}
-.lt [style*="color:#7000ff"]{color:#6d28d9!important}
+.lt [style*="color:#7000ff"]{color:#e11d48!important}
 .lt [style*="color:#FFA500"]{color:#c2410c!important}
-.lt [style*="background:rgba(255,255,255,0.04)"],.lt [style*="background:rgba(255,255,255,0.03)"]{background:#fff!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 30px rgba(15,23,42,.06)}
+.lt [style*="background:rgba(255,255,255,0.04)"],.lt [style*="background:rgba(255,255,255,0.03)"]{background:#fff!important;box-shadow:0 1px 2px rgba(43,37,39,.04),0 12px 30px rgba(43,37,39,.06)}
 .lt [style*="border:1px solid rgba(255,255,255"]{border-color:var(--lt-line)!important}
-.lt [style*="background:rgba(112,0,255,0.08)"][style*="border-radius:18px"]{background:#f5f0ff!important}
+.lt [style*="background:rgba(112,0,255,0.08)"][style*="border-radius:18px"]{background:#fff1f3!important}
 .lt [style*="background:rgba(255,165,0,0.06)"]{background:#fff7ed!important}
 .lt [style*="background:rgba(255,165,0,0.12)"]{background:#ffedd5!important}
-.lt [style*="background:rgba(0,240,255,0.05)"],.lt [style*="background:rgba(0,240,255,0.06)"]{background:rgba(8,145,178,.07)!important}
-.lt [style*="background:rgba(112,0,255,0.05)"]{background:rgba(109,40,217,.06)!important}
+.lt [style*="background:rgba(0,240,255,0.05)"],.lt [style*="background:rgba(0,240,255,0.06)"]{background:rgba(190,18,60,.07)!important}
+.lt [style*="background:rgba(112,0,255,0.05)"]{background:rgba(225,29,72,.06)!important}
 .lt [style*="background:rgba(0,255,170,0.05)"]{background:rgba(5,150,105,.07)!important}
 .lt [style*="background:rgba(255,0,122,0.05)"]{background:rgba(219,39,119,.06)!important}
 
 /* the last paragraph under the form: "Message goes directly to …" */
-.lt [style*="color:#00f0ff"]{color:#0e7490!important}
+.lt [style*="color:#00f0ff"]{color:#9f1239!important}
 
 /* fixes after preview */
 .lt [style*="color:rgba(255,255,255,0.6"],.lt [style*="color:rgba(255,255,255,0.7"],.lt [style*="color:rgba(255,255,255,0.58"],.lt [style*="color:rgba(255,255,255,0.52"]{color:var(--lt-ink2)!important}
@@ -608,6 +608,20 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 .lt a.btn-g{color:#fff}
 .lt .shd.center .ssub{margin:0 auto 64px}
 .lt #offer .ssub,.lt .rf-big+.stitle+.ssub{margin-bottom:56px}
+
+/* nav + footer + hero overlay in crimson, no black */
+nav.scrolled{background:rgba(250,247,245,.94) !important;border-bottom:1px solid rgba(43,37,39,.08) !important;box-shadow:0 6px 24px rgba(43,37,39,.06)}
+nav.scrolled .nlinks a{color:#5b5155 !important}
+nav.scrolled .nlinks a:hover{color:#be123c !important}
+nav.scrolled .nlogo img{filter:drop-shadow(0 0 0 transparent) !important}
+nav.scrolled .ncta,nav.scrolled a.ncta{color:#2b2527 !important;border-color:rgba(43,37,39,.25) !important}
+footer{background:#8f1236 !important;border-top:none !important}
+.flinks a{color:rgba(255,255,255,.75) !important}
+footer *{color:inherit}
+.vbg::after{background:linear-gradient(to bottom,rgba(120,14,44,.45) 0%,rgba(120,14,44,.15) 45%,rgba(120,14,44,.55) 100%) !important}
+body{background:#FAF7F5 !important}
+.lt .btn-g,.lt .sbtn,.btn-g,.sbtn{background:linear-gradient(135deg,#e11d48,#9f1239) !important;color:#fff !important}
+.lt .rf-lang button.on{background:linear-gradient(135deg,#e11d48,#9f1239)}
 </style>
 </head>
 <body>
@@ -670,7 +684,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="lt">
+<section class="lt" id="about">
   <div class="wrap">
     <div class="shd rv"><span class="slabel">About</span><h2 class="stitle">Who I Am</h2></div>
     <div class="ag">
@@ -693,7 +707,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 </section>
 
 <!-- APPS -->
-<section id="apps" class="lt">
+<section class="lt" id="apps">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Portfolio</span><h2 class="stitle">Apps I've Built</h2><p class="ssub">From restaurant SaaS to GPS trackers, fitness apps, and AI-powered wine scanners — all built and shipped solo.</p></div>
     <div class="apg">
@@ -809,7 +823,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 </section>
 
 <!-- SERVICES -->
-<section id="services" class="lt">
+<section class="lt" id="services">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Services</span><h2 class="stitle">What I Can Build</h2><p class="ssub">23 published apps on the App Store, built independently end-to-end. Available for freelance work — fixed price or hourly.</p></div>
     <div class="svg">
@@ -877,7 +891,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 </section>
 
 <!-- AI AGENT -->
-<section id="agent" class="lt">
+<section class="lt" id="agent">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">AI Agent</span><h2 class="stitle">Your Business Can Have Its Own AI Agent</h2><p class="ssub">An AI assistant built specifically for your business. It chats with customers, remembers important details, handles reminders, answers calls, and sends SMS — 24/7, in any language.</p></div>
 
@@ -962,7 +976,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 
 <!-- OFFER: 20% OFF -->
 <style>
-  #offer{background:rgba(4,4,13,0.72);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
+  #offer{background:rgba(120,14,44,0.72);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px)}
   .rf-lang{display:inline-flex;gap:4px;padding:4px;margin:0 auto 28px;border-radius:100px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)}
   .rf-lang button{border:none;background:transparent;color:rgba(255,255,255,0.55);font:700 12px/1 'Inter',sans-serif;letter-spacing:1px;padding:9px 18px;border-radius:100px;cursor:none;transition:all .25s}
   .rf-lang button.on{background:linear-gradient(135deg,#00f0ff,#7000ff);color:#000}
@@ -1017,7 +1031,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
   }
 </style>
 
-<section id="offer" class="lt">
+<section class="lt" id="offer">
   <div class="wrap">
     <div class="shd center rv">
       <span class="slabel" style="display:block;text-align:center" data-t="label">Special offer</span>
@@ -1235,7 +1249,7 @@ html body #apps,html body #agent,html body #contact{background:#ffffff}
 </script>
 
 <!-- CONTACT -->
-<section id="contact" class="lt">
+<section class="lt" id="contact">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Contact</span><h2 class="stitle">Let's Build Something</h2><p class="ssub">Have a project in mind? Send a message and I'll get back to you within 24 hours.</p></div>
     <div class="ctg">
@@ -1449,1253 +1463,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
   });
 });
 </script>
-<!-- ===== chmays.app promo popup — paste everything below just before </body> ===== -->
-<!-- Upload promo.png to the same folder as this page. -->
-<!-- Tip: add ?promo to the page URL to force the popup to show while testing. -->
-<style>
-  .cp-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483000;
-    display: none;
-    background: rgba(6, 10, 18, 0.72);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    cursor: default;
-  }
-  .cp-overlay.is-open {
-    display: block;
-  }
-  .cp-overlay.is-shown {
-    opacity: 1;
-  }
-  .cp-cloth {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    touch-action: none;
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-  }
-  .cp-cloth.is-over {
-    cursor: grab;
-  }
-  .cp-cloth.is-held {
-    cursor: grabbing;
-  }
-  .cp-cloth.is-link {
-    cursor: pointer;
-  }
-  .cp-go {
-    position: absolute;
-    left: 50%;
-    bottom: max(20px, env(safe-area-inset-bottom));
-    transform: translate(-50%, 200%);
-    opacity: 0;
-    z-index: 2;
-    padding: 12px 26px;
-    border-radius: 100px;
-    background: linear-gradient(135deg, #00f0ff, #7000ff);
-    color: #000;
-    font: 700 14px/1 Inter, system-ui, sans-serif;
-    text-decoration: none;
-    pointer-events: none;
-  }
-  .cp-go:focus-visible {
-    transform: translate(-50%, 0);
-    opacity: 1;
-    pointer-events: auto;
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
-  }
-  .cp-still {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(88vw, calc(78vh * 1.333));
-    height: auto;
-    transform: translate(-50%, -50%);
-    border-radius: 14px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-    display: none;
-  }
-  .cp-overlay.no-cloth .cp-cloth {
-    display: none;
-  }
-  .cp-overlay.no-cloth .cp-still {
-    display: block;
-  }
-  .cp-close {
-    position: absolute;
-    top: max(16px, env(safe-area-inset-top));
-    right: max(16px, env(safe-area-inset-right));
-    z-index: 2;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.25s;
-  }
-  .cp-close:hover {
-    background: rgba(255, 255, 255, 0.24);
-    transform: rotate(90deg);
-  }
-  .cp-close:focus-visible {
-    outline: 2px solid #3fe0f0;
-    outline-offset: 3px;
-  }
-  .cp-close svg {
-    width: 18px;
-    height: 18px;
-    display: block;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cp-overlay,
-    .cp-close {
-      transition: none;
-    }
-  }
-</style>
 
-<div class="cp-overlay" id="cpOverlay" role="dialog" aria-modal="true" aria-hidden="true"
-     aria-label="chmays.app offer: get 20% of the project when you make an app or website">
-  <canvas class="cp-cloth" id="cpCloth" role="img"
-          aria-label="chmays.app offer: I will give you 20% of the project when you make an app or website. More at chmays.app."></canvas>
-  <img class="cp-still" id="cpStill" alt="I will give you 20% of the project when you make an app or website. More at chmays.app." decoding="async">
-  <a class="cp-go" id="cpGo" href="#offer">See the 20% offer →</a>
-  <button class="cp-close" id="cpClose" type="button" aria-label="Close">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18"></path>
-    </svg>
-  </button>
-</div>
-
-<script>
-  (() => {
-    // ---------- Settings ----------
-    const IMAGE_URL = "promo.png";       // your picture, uploaded next to this page
-    const DELAY_MS = 1500;               // wait before showing
-    const REPEAT_DAYS = 0;               // 0 = show on every page load / refresh
-    const STORAGE_KEY = "chmays_promo_seen";
-    const OFFER_TARGET = "#offer";    // section the chmays.app button scrolls to
-
-    const overlay = document.getElementById("cpOverlay");
-    const canvas = document.getElementById("cpCloth");
-    const still = document.getElementById("cpStill");
-    const closeBtn = document.getElementById("cpClose");
-    const goLink = document.getElementById("cpGo");
-
-    // ---------- Show once per REPEAT_DAYS ----------
-    function shouldShow() {
-      if (/[?&]promo\b/.test(location.search)) return true;
-      if (REPEAT_DAYS <= 0) return true;
-      try {
-        const last = Number(localStorage.getItem(STORAGE_KEY) || 0);
-        if (last && Date.now() - last < REPEAT_DAYS * 86400000) return false;
-      } catch (_) {}
-      return true;
-    }
-    function markSeen() {
-      try {
-        localStorage.setItem(STORAGE_KEY, String(Date.now()));
-      } catch (_) {}
-    }
-
-    // ---------- Open / close ----------
-    let isOpen = false;
-    let lastFocus = null;
-    let prevOverflow = "";
-    let cloth = null; // set by initCloth()
-
-    function openPopup() {
-      if (isOpen) return;
-      isOpen = true;
-      lastFocus = document.activeElement;
-      overlay.classList.add("is-open");
-      overlay.setAttribute("aria-hidden", "false");
-      void overlay.offsetWidth; // let the fade-in run
-      overlay.classList.add("is-shown");
-      prevOverflow = document.documentElement.style.overflow;
-      document.documentElement.style.overflow = "hidden";
-      try {
-        if (typeof lenis !== "undefined" && lenis.stop) lenis.stop(); // pause smooth scroll
-      } catch (_) {}
-      if (cloth) cloth.start();
-      closeBtn.focus({ preventScroll: true });
-      markSeen();
-    }
-
-    function closePopup() {
-      if (!isOpen) return;
-      isOpen = false;
-      overlay.classList.remove("is-shown");
-      overlay.setAttribute("aria-hidden", "true");
-      document.documentElement.style.overflow = prevOverflow;
-      try {
-        if (typeof lenis !== "undefined" && lenis.start) lenis.start(); // resume smooth scroll
-      } catch (_) {}
-      if (cloth) cloth.stop();
-      setTimeout(() => {
-        if (!isOpen) overlay.classList.remove("is-open");
-      }, 350);
-      if (lastFocus && typeof lastFocus.focus === "function") {
-        lastFocus.focus({ preventScroll: true });
-      }
-    }
-
-    // Close the popup and glide down to the 20% section
-    function goToOffer() {
-      lastFocus = null;
-      closePopup();
-      setTimeout(() => {
-        const el = document.querySelector(OFFER_TARGET);
-        if (!el) return;
-        try {
-          if (typeof lenis !== "undefined" && lenis.scrollTo) {
-            lenis.scrollTo(el, { offset: -80, duration: 1.4 });
-            return;
-          }
-        } catch (_) {}
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 60);
-    }
-
-    closeBtn.addEventListener("click", closePopup);
-    goLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      goToOffer();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (!isOpen) return;
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closePopup();
-      } else if (e.key === "Tab") {
-        e.preventDefault();
-        (document.activeElement === closeBtn ? goLink : closeBtn).focus();
-      }
-    });
-    // Click on the dark area (no cloth image fallback)
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closePopup();
-    });
-
-    function fallback() {
-      overlay.classList.add("no-cloth");
-      if (!still.getAttribute("src")) still.src = IMAGE_URL;
-    }
-    still.style.cursor = "pointer";
-    still.addEventListener("click", (e) => {
-      e.stopPropagation();
-      goToOffer();
-    });
-
-    // ---------- Cloth (WebGL) ----------
-    function initCloth(img) {
-      const gl = canvas.getContext("webgl", {
-        alpha: true,
-        antialias: true,
-        premultipliedAlpha: true,
-        powerPreference: "high-performance"
-      });
-      if (!gl) {
-        fallback();
-        return null;
-      }
-
-      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let reduceMotion = reducedMotionQuery.matches;
-      if (reducedMotionQuery.addEventListener) {
-        reducedMotionQuery.addEventListener("change", (e) => {
-          reduceMotion = e.matches;
-        });
-      }
-
-      const CFG = {
-        size: 0.90,
-        aspect: 1448 / 1086, // matches promo.png so it isn't stretched
-        spread: 0.98,
-        pinRoll: 4 * Math.PI / 180,
-        flutter: 0.35,
-        damping: 0.30,
-        stiffness: 0.60,
-        crumple: 0.45,
-        grabRadius: 0.12,
-        carryRadius: 0.20,
-        gravity: 2.6,
-        tilt: -10 * Math.PI / 180,
-        turn: -8 * Math.PI / 180,
-        perspective: 0.45,
-        maxSpeed: 12,
-        steps: 8
-      };
-      const COLS = 50;
-      const ROWS = 40;
-      const COUNT = COLS * ROWS;
-      const CH = CFG.size;
-      const CW = CFG.size * CFG.aspect;
-
-      // Camera rotation (world to view)
-      const t = CFG.tilt;
-      const r = CFG.turn;
-      const cosR = Math.cos(r), sinR = Math.sin(r);
-      const cosT = Math.cos(t), sinT = Math.sin(t);
-      const R0x = cosR,         R0y = 0,     R0z = sinR;
-      const R1x = sinT * sinR,  R1y = cosT,  R1z = -sinT * cosR;
-      const R2x = -cosT * sinR, R2y = sinT,  R2z = cosT * cosR;
-      const CAM = Math.exp(Math.log(18) * (1 - CFG.perspective) + Math.log(1.7) * CFG.perspective);
-
-      // Particle buffers
-      const posX = new Float32Array(COUNT);
-      const posY = new Float32Array(COUNT);
-      const posZ = new Float32Array(COUNT);
-      const prevX = new Float32Array(COUNT);
-      const prevY = new Float32Array(COUNT);
-      const prevZ = new Float32Array(COUNT);
-      const flatX = new Float32Array(COUNT);
-      const flatY = new Float32Array(COUNT);
-      const pinned = new Uint8Array(COUNT);
-      const carryWeight = new Float32Array(COUNT);
-      const normals = new Float32Array(COUNT * 3);
-      const positions = new Float32Array(COUNT * 3);
-      const uvs = new Float32Array(COUNT * 2);
-
-      function ridge(x) {
-        const s = Math.sin(x);
-        return Math.sqrt(s * s + 0.03) - 0.64;
-      }
-      function crease(u, v) {
-        return CFG.crumple * 0.045 * CH * (
-          ridge(2.7 * u + 2.9 * v + 0.7) +
-          0.8 * ridge(-2.6 * u + 3.3 * v + 2.1) +
-          0.5 * Math.sin(4.9 * u - 1.4 * v + 2.2) +
-          0.55 * ridge(1.1 * u + 6.4 * v + 1.3) +
-          0.4 * ridge(8.3 * u + 3.9 * v + 0.2) +
-          0.3 * ridge(-5.7 * u + 9.1 * v + 1.6)
-        );
-      }
-
-      // Rest positions & UVs
-      const restX = new Float32Array(COUNT);
-      const restY = new Float32Array(COUNT);
-      const restZ = new Float32Array(COUNT);
-      for (let row = 0; row < ROWS; row++) {
-        const v = row / (ROWS - 1);
-        for (let col = 0; col < COLS; col++) {
-          const u = col / (COLS - 1);
-          const idx = row * COLS + col;
-          const fx = (u - 0.5) * CW;
-          const fy = (v - 0.5) * CH;
-          flatX[idx] = fx;
-          flatY[idx] = fy;
-          restX[idx] = fx;
-          restY[idx] = fy;
-          restZ[idx] = crease(u, v);
-          uvs[idx * 2] = u;
-          uvs[idx * 2 + 1] = 1 - v;
-        }
-      }
-
-      // Pins: top-left and top-right
-      const pinLeftIdx = (ROWS - 1) * COLS;
-      const pinRightIdx = (ROWS - 1) * COLS + (COLS - 1);
-      pinned[pinLeftIdx] = 1;
-      pinned[pinRightIdx] = 1;
-      const half = 0.5 * CW * CFG.spread;
-      const topY = 0.5 * CH;
-      const cosRoll = Math.cos(CFG.pinRoll);
-      const sinRoll = Math.sin(CFG.pinRoll);
-      const pinLX = -half * cosRoll;
-      const pinLY = topY + half * sinRoll;
-      const pinLZ = 0;
-      const pinRX = half * cosRoll;
-      const pinRY = topY - half * sinRoll;
-      const pinRZ = 0;
-
-      // Starting pose
-      for (let row = 0; row < ROWS; row++) {
-        const v = row / (ROWS - 1);
-        const scaleX = CFG.spread + (1 - CFG.spread) * (1 - v) * (1 - v);
-        for (let col = 0; col < COLS; col++) {
-          const idx = row * COLS + col;
-          const sx = restX[idx] * scaleX;
-          const sy = restY[idx] - topY;
-          const rx = sx * cosRoll + sy * sinRoll;
-          const ry = -sx * sinRoll + sy * cosRoll + topY;
-          posX[idx] = prevX[idx] = rx;
-          posY[idx] = prevY[idx] = ry;
-          posZ[idx] = prevZ[idx] = restZ[idx];
-        }
-      }
-      posX[pinLeftIdx] = prevX[pinLeftIdx] = pinLX;
-      posY[pinLeftIdx] = prevY[pinLeftIdx] = pinLY;
-      posZ[pinLeftIdx] = prevZ[pinLeftIdx] = pinLZ;
-      posX[pinRightIdx] = prevX[pinRightIdx] = pinRX;
-      posY[pinRightIdx] = prevY[pinRightIdx] = pinRY;
-      posZ[pinRightIdx] = prevZ[pinRightIdx] = pinRZ;
-
-      // Tethers
-      const tetherL = new Float32Array(COUNT);
-      const tetherR = new Float32Array(COUNT);
-      const flatPinLX = -0.5 * CW;
-      const flatPinRX = 0.5 * CW;
-      const flatPinY = 0.5 * CH;
-      for (let i = 0; i < COUNT; i++) {
-        tetherL[i] = 1.02 * Math.hypot(flatX[i] - flatPinLX, flatY[i] - flatPinY);
-        tetherR[i] = 1.02 * Math.hypot(flatX[i] - flatPinRX, flatY[i] - flatPinY);
-      }
-
-      // Distance constraints
-      const linkA = [];
-      const linkB = [];
-      const linkRest = [];
-      const linkStiff = [];
-      function addLink(a, b, stiff) {
-        linkA.push(a);
-        linkB.push(b);
-        linkRest.push(Math.hypot(restX[b] - restX[a], restY[b] - restY[a], restZ[b] - restZ[a]));
-        linkStiff.push(stiff);
-      }
-      const bend = 0.02 + (0.60 - 0.02) * CFG.stiffness;
-      for (let row = 0; row < ROWS; row++) {
-        for (let col = 0; col < COLS; col++) {
-          const idx = row * COLS + col;
-          if (col + 1 < COLS) addLink(idx, idx + 1, 1.0);
-          if (row + 1 < ROWS) addLink(idx, idx + COLS, 1.0);
-          if (col + 1 < COLS && row + 1 < ROWS) {
-            addLink(idx, idx + COLS + 1, 0.5);
-            addLink(idx + 1, idx + COLS, 0.5);
-          }
-          if (col + 2 < COLS) addLink(idx, idx + 2, bend);
-          if (row + 2 < ROWS) addLink(idx, idx + 2 * COLS, bend);
-          if (col + 5 < COLS) addLink(idx, idx + 5, bend * 0.5);
-          if (row + 5 < ROWS) addLink(idx, idx + 5 * COLS, bend * 0.5);
-        }
-      }
-      const LINK_COUNT = linkA.length;
-      const linkAArr = new Int32Array(linkA);
-      const linkBArr = new Int32Array(linkB);
-      const linkRestArr = new Float32Array(linkRest);
-      const linkStiffArr = new Float32Array(linkStiff);
-
-      // Triangles
-      const indices = new Uint16Array((COLS - 1) * (ROWS - 1) * 6);
-      let ptr = 0;
-      for (let row = 0; row < ROWS - 1; row++) {
-        for (let col = 0; col < COLS - 1; col++) {
-          const a = row * COLS + col;
-          const b = a + 1;
-          const c = a + COLS;
-          const d = c + 1;
-          indices[ptr++] = a;
-          indices[ptr++] = b;
-          indices[ptr++] = d;
-          indices[ptr++] = a;
-          indices[ptr++] = d;
-          indices[ptr++] = c;
-        }
-      }
-
-      const view = { width: 1280, height: 724, aspectRatio: 1280 / 724, cx: 0.5, cy: 0.47, zoom: 1 };
-      const grab = { active: false, pointerId: -1, index: -1, depth: 0, offsetX: 0, offsetY: 0, screenX: 0, screenY: 0 };
-
-      function unprojectAtDepth(sx, sy, depthZ) {
-        const scale = CAM / Math.max(CAM - depthZ, 0.001);
-        const qx = sx / (scale * view.zoom);
-        const qy = sy / (scale * view.zoom);
-        const qz = depthZ;
-        return [
-          R0x * qx + R1x * qy + R2x * qz,
-          R0y * qx + R1y * qy + R2y * qz,
-          R0z * qx + R1z * qy + R2z * qz
-        ];
-      }
-
-      function clampTethersPoint(x, y, z, maxL, maxR) {
-        let dlx = x - pinLX, dly = y - pinLY, dlz = z - pinLZ;
-        const dl = Math.hypot(dlx, dly, dlz);
-        if (dl > maxL && dl > 1e-6) {
-          const s = maxL / dl;
-          x = pinLX + dlx * s;
-          y = pinLY + dly * s;
-          z = pinLZ + dlz * s;
-        }
-        let drx = x - pinRX, dry = y - pinRY, drz = z - pinRZ;
-        const dr = Math.hypot(drx, dry, drz);
-        if (dr > maxR && dr > 1e-6) {
-          const s = maxR / dr;
-          x = pinRX + drx * s;
-          y = pinRY + dry * s;
-          z = pinRZ + drz * s;
-        }
-        return [x, y, z];
-      }
-
-      function applyAllTethers() {
-        for (let i = 0; i < COUNT; i++) {
-          if (pinned[i]) continue;
-          const p = clampTethersPoint(posX[i], posY[i], posZ[i], tetherL[i], tetherR[i]);
-          posX[i] = p[0];
-          posY[i] = p[1];
-          posZ[i] = p[2];
-        }
-      }
-
-      let simTime = 0;
-      let sweepDir = 0;
-      function stepSub(h, overrideDamp) {
-        simTime += h;
-        const damp = overrideDamp !== undefined
-          ? overrideDamp
-          : Math.exp(-(0.15 + 5.85 * CFG.damping) * h);
-        const gust = 0.6 + 0.4 * Math.sin(0.37 * simTime) * Math.sin(0.23 * simTime + 1.0);
-        const wind = reduceMotion ? 0 : CFG.flutter * 2.4 * gust * (CFG.gravity / 2.6);
-        const maxStepDist = CFG.maxSpeed * h;
-        const maxStepDistSq = maxStepDist * maxStepDist;
-        const h2 = h * h;
-
-        // 1. Verlet
-        for (let row = 0; row < ROWS; row++) {
-          const v = row / (ROWS - 1);
-          for (let col = 0; col < COLS; col++) {
-            const idx = row * COLS + col;
-            if (pinned[idx]) continue;
-            const u = col / (COLS - 1);
-            let vx = (posX[idx] - prevX[idx]) * damp;
-            let vy = (posY[idx] - prevY[idx]) * damp;
-            let vz = (posZ[idx] - prevZ[idx]) * damp;
-            let ax = 0;
-            let ay = -CFG.gravity;
-            let az = 0;
-            if (wind !== 0) {
-              const s1 = Math.sin(9.1 * u - 3.7 * v + 3.1 * simTime);
-              const s2 = Math.sin(6.3 * u + 7.9 * v - 2.3 * simTime + 1.3);
-              const s3 = Math.sin(2.9 * u + 1.7 * simTime + 0.8 * Math.sin(0.5 * simTime)) * Math.cos(2.3 * v - 0.9 * simTime);
-              ax = wind * 0.25 * Math.sin(3.3 * v + 1.1 * simTime + u);
-              ay += wind * 0.1 * s2;
-              az = wind * (0.45 * s1 + 0.35 * s2 + 0.3 * s3);
-            }
-            vx += ax * h2;
-            vy += ay * h2;
-            vz += az * h2;
-            const speedSq = vx * vx + vy * vy + vz * vz;
-            if (speedSq > maxStepDistSq) {
-              const sc = maxStepDist / Math.sqrt(speedSq);
-              vx *= sc;
-              vy *= sc;
-              vz *= sc;
-            }
-            prevX[idx] = posX[idx];
-            prevY[idx] = posY[idx];
-            prevZ[idx] = posZ[idx];
-            posX[idx] += vx;
-            posY[idx] += vy;
-            posZ[idx] += vz;
-          }
-        }
-
-        // 2. Carry the grabbed area
-        const heldIdx = grab.active ? grab.index : -1;
-        if (heldIdx >= 0) {
-          const tw = unprojectAtDepth(grab.screenX + grab.offsetX, grab.screenY + grab.offsetY, grab.depth);
-          const cl = clampTethersPoint(tw[0], tw[1], tw[2], tetherL[heldIdx], tetherR[heldIdx]);
-          const dx = cl[0] - posX[heldIdx];
-          const dy = cl[1] - posY[heldIdx];
-          const dz = cl[2] - posZ[heldIdx];
-          for (let i = 0; i < COUNT; i++) {
-            const w = carryWeight[i];
-            if (w <= 0) continue;
-            const mx = dx * w, my = dy * w, mz = dz * w;
-            posX[i] += mx;
-            posY[i] += my;
-            posZ[i] += mz;
-            prevX[i] += mx;
-            prevY[i] += my;
-            prevZ[i] += mz;
-          }
-        }
-
-        // 3. Distance constraints
-        const forward = (sweepDir & 1) === 0;
-        sweepDir++;
-        for (let k = 0; k < LINK_COUNT; k++) {
-          const i = forward ? k : (LINK_COUNT - 1 - k);
-          const a = linkAArr[i];
-          const b = linkBArr[i];
-          const fixedA = pinned[a] || (heldIdx >= 0 && carryWeight[a] >= 0.98);
-          const fixedB = pinned[b] || (heldIdx >= 0 && carryWeight[b] >= 0.98);
-          if (fixedA && fixedB) continue;
-          const dx = posX[b] - posX[a];
-          const dy = posY[b] - posY[a];
-          const dz = posZ[b] - posZ[a];
-          const dist = Math.hypot(dx, dy, dz);
-          if (dist < 1e-6) continue;
-          const diff = (dist - linkRestArr[i]) / dist * linkStiffArr[i];
-          if (fixedA) {
-            posX[b] -= dx * diff;
-            posY[b] -= dy * diff;
-            posZ[b] -= dz * diff;
-          } else if (fixedB) {
-            posX[a] += dx * diff;
-            posY[a] += dy * diff;
-            posZ[a] += dz * diff;
-          } else {
-            const hd = 0.5 * diff;
-            posX[a] += dx * hd;
-            posY[a] += dy * hd;
-            posZ[a] += dz * hd;
-            posX[b] -= dx * hd;
-            posY[b] -= dy * hd;
-            posZ[b] -= dz * hd;
-          }
-        }
-
-        // 4. Tethers
-        applyAllTethers();
-      }
-
-      // Let the cloth settle before first frame
-      for (let s = 0; s < 360; s++) stepSub(1 / 240, 1.0);
-
-      function updateGeometryBuffers() {
-        for (let row = 0; row < ROWS; row++) {
-          const rPrev = row > 0 ? row - 1 : row;
-          const rNext = row < ROWS - 1 ? row + 1 : row;
-          for (let col = 0; col < COLS; col++) {
-            const cPrev = col > 0 ? col - 1 : col;
-            const cNext = col < COLS - 1 ? col + 1 : col;
-            const idx = row * COLS + col;
-            const p3 = idx * 3;
-            positions[p3] = posX[idx];
-            positions[p3 + 1] = posY[idx];
-            positions[p3 + 2] = posZ[idx];
-            const idxL = row * COLS + cPrev;
-            const idxR = row * COLS + cNext;
-            const idxD = rPrev * COLS + col;
-            const idxU = rNext * COLS + col;
-            const ux = posX[idxR] - posX[idxL];
-            const uy = posY[idxR] - posY[idxL];
-            const uz = posZ[idxR] - posZ[idxL];
-            const vx = posX[idxU] - posX[idxD];
-            const vy = posY[idxU] - posY[idxD];
-            const vz = posZ[idxU] - posZ[idxD];
-            const nx = uy * vz - uz * vy;
-            const ny = uz * vx - ux * vz;
-            const nz = ux * vy - uy * vx;
-            const len = Math.hypot(nx, ny, nz) || 1;
-            normals[p3] = nx / len;
-            normals[p3 + 1] = ny / len;
-            normals[p3 + 2] = nz / len;
-          }
-        }
-      }
-
-      // ---------- Shaders ----------
-      function createShader(type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-          gl.deleteShader(shader);
-          return null;
-        }
-        return shader;
-      }
-      function createProgram(vsSource, fsSource) {
-        const vs = createShader(gl.VERTEX_SHADER, vsSource);
-        const fs = createShader(gl.FRAGMENT_SHADER, fsSource);
-        if (!vs || !fs) return null;
-        const prog = gl.createProgram();
-        gl.attachShader(prog, vs);
-        gl.attachShader(prog, fs);
-        gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-          gl.deleteProgram(prog);
-          return null;
-        }
-        return prog;
-      }
-
-      const CLOTH_VS = `
-        precision highp float;
-        attribute vec3 aPos;
-        attribute vec3 aNorm;
-        attribute vec2 aUv;
-        uniform vec3 uR0;
-        uniform vec3 uR1;
-        uniform vec3 uR2;
-        uniform float uCam;
-        uniform float uZoom;
-        uniform float uAspect;
-        uniform vec2 uCenter;
-        uniform vec2 uShift;
-        varying vec3 vViewPos;
-        varying vec3 vViewNorm;
-        varying vec2 vUv;
-        void main() {
-          vec3 q = vec3(dot(uR0, aPos), dot(uR1, aPos), dot(uR2, aPos));
-          vec3 n = vec3(dot(uR0, aNorm), dot(uR1, aNorm), dot(uR2, aNorm));
-          float scale = uCam / max(uCam - q.z, 0.001);
-          vec2 scr = q.xy * scale * uZoom + uShift;
-          float clipX = 2.0 * (uCenter.x + scr.x / uAspect) - 1.0;
-          float clipY = 1.0 - 2.0 * (uCenter.y - scr.y);
-          float clipZ = -q.z * 0.5;
-          vViewPos = q;
-          vViewNorm = n;
-          vUv = aUv;
-          gl_Position = vec4(clipX, clipY, clipZ, 1.0);
-        }
-      `;
-
-      // Teal/cyan sheen to match the picture
-      const CLOTH_FS = `
-        precision highp float;
-        varying vec3 vViewPos;
-        varying vec3 vViewNorm;
-        varying vec2 vUv;
-        uniform sampler2D uTex;
-        uniform float uHasTex;
-        uniform float uCam;
-        const float PI = 3.14159265359;
-        float boxLight(vec3 dir, vec3 center, vec2 halfSize, float soft) {
-          vec3 upRef = abs(center.y) > 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
-          vec3 tangent = normalize(cross(upRef, center));
-          vec3 bitangent = cross(center, tangent);
-          float front = dot(dir, center);
-          if (front <= 0.0) return 0.0;
-          vec2 local = vec2(dot(dir, tangent), dot(dir, bitangent)) / front;
-          vec2 d = abs(local) - halfSize;
-          float m = max(d.x, d.y);
-          return 1.0 - smoothstep(-0.5 * soft, 0.5 * soft, m);
-        }
-        vec3 rainbow(float p) {
-          vec3 base = vec3(0.55, 0.86, 0.94);
-          vec3 amp = vec3(0.22, 0.12, 0.08);
-          vec3 phaseShift = vec3(0.0, 0.28, 0.62);
-          return clamp(base + amp * cos(2.0 * PI * (p + phaseShift)), 0.0, 1.0);
-        }
-        void main() {
-          vec3 n = normalize(vViewNorm);
-          bool back = n.z < 0.0;
-          if (back) n = -n;
-          vec3 V = normalize(vec3(0.0, 0.0, uCam) - vViewPos);
-          vec3 Rf = reflect(-V, n);
-          vec3 KEY = normalize(vec3(-0.42, 0.45, 0.79));
-          float nv = clamp(dot(n, V), 0.0, 1.0);
-          float nl = max(dot(n, KEY), 0.0);
-          vec3 texSample = texture2D(uTex, vUv).rgb;
-          vec3 printCol = mix(vec3(0.02, 0.10, 0.14), pow(max(texSample, vec3(0.0)), vec3(2.2)), uHasTex);
-          float shade = 0.62 + 0.55 * nl + 0.06 * n.y;
-          float key = pow(max(dot(Rf, KEY), 0.0), 26.0);
-          float strip = boxLight(Rf, normalize(vec3(0.08, 0.93, 0.36)), vec2(1.1, 0.07), 0.22);
-          float side  = boxLight(Rf, normalize(vec3(0.86, 0.12, 0.50)), vec2(0.06, 0.85), 0.20);
-          float fill  = boxLight(Rf, KEY, vec2(0.42, 0.30), 0.35);
-          float phase = 3.0 * (
-            0.85 * dot(n.xy, vec2(0.6, 0.8)) +
-            0.75 * (1.0 - nv) +
-            0.3 * dot(Rf.xy, vec2(-0.8, 0.6))
-          ) + 0.4 * sin(5.0 * vUv.x + 7.0 * vUv.y);
-          vec3 holo = mix(vec3(1.0), pow(rainbow(phase), vec3(2.2)), 0.8);
-          float lum = dot(printCol, vec3(0.2126, 0.7152, 0.0722));
-          float gloss = mix(1.0, 0.45, smoothstep(0.55, 0.9, lum));
-          vec3 spec = holo * gloss * mix(vec3(1.0), printCol * 2.4 + 0.08, 0.65) * (
-            0.34 * key + 0.11 * strip + 0.07 * side + 0.02 * fill
-          );
-          vec3 colour = printCol * shade + spec + holo * printCol * 0.6 * pow(1.0 - nv, 3.0);
-          if (back) {
-            vec3 foil = vec3(0.10, 0.30, 0.38) * (0.35 + 0.9 * nl) + spec * 1.3;
-            colour = mix(foil, printCol * shade, 0.38);
-          }
-          colour = min(colour, vec3(0.8)) + 0.2 * (vec3(1.0) - exp(-max(colour - vec3(0.8), vec3(0.0)) / 0.2));
-          gl_FragColor = vec4(pow(max(colour, vec3(0.0)), vec3(1.0 / 2.2)), 1.0);
-        }
-      `;
-
-      const SHADOW_MASK_FS = `
-        precision mediump float;
-        void main() {
-          gl_FragColor = vec4(1.0);
-        }
-      `;
-
-      const BLUR_VS = `
-        attribute vec2 aQuad;
-        varying vec2 vUv;
-        void main() {
-          vUv = aQuad * 0.5 + 0.5;
-          gl_Position = vec4(aQuad, 0.0, 1.0);
-        }
-      `;
-
-      const BLUR_FS = `
-        precision mediump float;
-        varying vec2 vUv;
-        uniform sampler2D uShadowTex;
-        uniform vec2 uSpacing;
-        void main() {
-          float sum = 0.0;
-          float wSum = 0.0;
-          for (int y = -3; y <= 3; y++) {
-            for (int x = -3; x <= 3; x++) {
-              vec2 off = vec2(float(x), float(y));
-              float w = exp(-dot(off, off) / 6.0);
-              sum += texture2D(uShadowTex, vUv + off * uSpacing).r * w;
-              wSum += w;
-            }
-          }
-          float a = (sum / wSum) * 0.55;
-          gl_FragColor = vec4(vec3(0.0, 0.02, 0.04) * a, a);
-        }
-      `;
-
-      const clothProg = createProgram(CLOTH_VS, CLOTH_FS);
-      const maskProg = createProgram(CLOTH_VS, SHADOW_MASK_FS);
-      const blurProg = createProgram(BLUR_VS, BLUR_FS);
-      if (!clothProg || !maskProg || !blurProg) {
-        fallback();
-        return null;
-      }
-
-      // Buffers
-      const posBuf = gl.createBuffer();
-      const normBuf = gl.createBuffer();
-      const uvBuf = gl.createBuffer();
-      const idxBuf = gl.createBuffer();
-      const quadBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-
-      // Cloth texture (dark teal until the picture loads)
-      const clothTex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, clothTex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([6, 26, 36, 255]));
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      let hasTex = 0.0;
-
-      // Shadow target (1/8 size)
-      const shadowFbo = gl.createFramebuffer();
-      const shadowTex = gl.createTexture();
-      let shadowW = 160;
-      let shadowH = 90;
-      function resizeShadowTarget(w, h) {
-        shadowW = Math.max(16, Math.round(w / 8));
-        shadowH = Math.max(16, Math.round(h / 8));
-        gl.bindTexture(gl.TEXTURE_2D, shadowTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, shadowW, shadowH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, shadowTex, 0);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      }
-
-      const clothLoc = {
-        aPos: gl.getAttribLocation(clothProg, "aPos"),
-        aNorm: gl.getAttribLocation(clothProg, "aNorm"),
-        aUv: gl.getAttribLocation(clothProg, "aUv"),
-        uR0: gl.getUniformLocation(clothProg, "uR0"),
-        uR1: gl.getUniformLocation(clothProg, "uR1"),
-        uR2: gl.getUniformLocation(clothProg, "uR2"),
-        uCam: gl.getUniformLocation(clothProg, "uCam"),
-        uZoom: gl.getUniformLocation(clothProg, "uZoom"),
-        uAspect: gl.getUniformLocation(clothProg, "uAspect"),
-        uCenter: gl.getUniformLocation(clothProg, "uCenter"),
-        uShift: gl.getUniformLocation(clothProg, "uShift"),
-        uTex: gl.getUniformLocation(clothProg, "uTex"),
-        uHasTex: gl.getUniformLocation(clothProg, "uHasTex")
-      };
-      const maskLoc = {
-        aPos: gl.getAttribLocation(maskProg, "aPos"),
-        uR0: gl.getUniformLocation(maskProg, "uR0"),
-        uR1: gl.getUniformLocation(maskProg, "uR1"),
-        uR2: gl.getUniformLocation(maskProg, "uR2"),
-        uCam: gl.getUniformLocation(maskProg, "uCam"),
-        uZoom: gl.getUniformLocation(maskProg, "uZoom"),
-        uAspect: gl.getUniformLocation(maskProg, "uAspect"),
-        uCenter: gl.getUniformLocation(maskProg, "uCenter"),
-        uShift: gl.getUniformLocation(maskProg, "uShift")
-      };
-      const blurLoc = {
-        aQuad: gl.getAttribLocation(blurProg, "aQuad"),
-        uShadowTex: gl.getUniformLocation(blurProg, "uShadowTex"),
-        uSpacing: gl.getUniformLocation(blurProg, "uSpacing")
-      };
-
-      function setViewUniforms(loc, shiftX, shiftY) {
-        gl.uniform3f(loc.uR0, R0x, R0y, R0z);
-        gl.uniform3f(loc.uR1, R1x, R1y, R1z);
-        gl.uniform3f(loc.uR2, R2x, R2y, R2z);
-        gl.uniform1f(loc.uCam, CAM);
-        gl.uniform1f(loc.uZoom, view.zoom);
-        gl.uniform1f(loc.uAspect, view.aspectRatio);
-        gl.uniform2f(loc.uCenter, view.cx, view.cy);
-        gl.uniform2f(loc.uShift, shiftX, shiftY);
-      }
-
-      function render() {
-        updateGeometryBuffers();
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.DYNAMIC_DRAW);
-        gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, normals, gl.DYNAMIC_DRAW);
-
-        // Pass 1: silhouette for the shadow
-        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
-        gl.viewport(0, 0, shadowW, shadowH);
-        gl.disable(gl.DEPTH_TEST);
-        gl.disable(gl.BLEND);
-        gl.disable(gl.CULL_FACE);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.useProgram(maskProg);
-        setViewUniforms(maskLoc, -0.012 * view.zoom / view.aspectRatio, -0.045 * view.zoom);
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-        gl.enableVertexAttribArray(maskLoc.aPos);
-        gl.vertexAttribPointer(maskLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
-        gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-        gl.disableVertexAttribArray(maskLoc.aPos);
-
-        // Main canvas
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        gl.viewport(0, 0, canvas.width, canvas.height);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-
-        // Pass 2: soft shadow
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        gl.useProgram(blurProg);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, shadowTex);
-        gl.uniform1i(blurLoc.uShadowTex, 0);
-        const tapMul = 0.9 + 1.5 * view.zoom * view.height / 724;
-        gl.uniform2f(blurLoc.uSpacing, tapMul / shadowW, tapMul / shadowH);
-        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-        gl.enableVertexAttribArray(blurLoc.aQuad);
-        gl.vertexAttribPointer(blurLoc.aQuad, 2, gl.FLOAT, false, 0, 0);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.disableVertexAttribArray(blurLoc.aQuad);
-
-        // Pass 3: cloth
-        gl.disable(gl.BLEND);
-        gl.enable(gl.DEPTH_TEST);
-        gl.depthFunc(gl.LEQUAL);
-        gl.useProgram(clothProg);
-        setViewUniforms(clothLoc, 0, 0);
-        gl.uniform1f(clothLoc.uHasTex, hasTex);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, clothTex);
-        gl.uniform1i(clothLoc.uTex, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
-        gl.enableVertexAttribArray(clothLoc.aPos);
-        gl.vertexAttribPointer(clothLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
-        gl.enableVertexAttribArray(clothLoc.aNorm);
-        gl.vertexAttribPointer(clothLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
-        gl.enableVertexAttribArray(clothLoc.aUv);
-        gl.vertexAttribPointer(clothLoc.aUv, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
-        gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-        gl.disableVertexAttribArray(clothLoc.aPos);
-        gl.disableVertexAttribArray(clothLoc.aNorm);
-        gl.disableVertexAttribArray(clothLoc.aUv);
-      }
-
-      // ---------- Sizing (cloth centred in the popup) ----------
-      function updateView() {
-        const w = Math.max(1, window.innerWidth);
-        const h = Math.max(1, window.innerHeight);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        view.width = w;
-        view.height = h;
-        view.aspectRatio = w / h;
-        const tall = view.aspectRatio < 0.75;
-        view.cx = 0.5;
-        view.cy = tall ? 0.45 : 0.47;
-        view.zoom = Math.min(
-          1.15,
-          0.88 * view.aspectRatio / (CW * 1.12),
-          (tall ? 0.64 : 0.74) / CH
-        );
-        const pw = Math.max(1, Math.round(w * dpr));
-        const ph = Math.max(1, Math.round(h * dpr));
-        if (canvas.width !== pw || canvas.height !== ph) {
-          canvas.width = pw;
-          canvas.height = ph;
-          resizeShadowTarget(pw, ph);
-        }
-      }
-      updateView();
-      render();
-      window.addEventListener("resize", () => {
-        if (!isOpen) return;
-        updateView();
-        render();
-      });
-
-      // ---------- Put your picture on the cloth (already loaded) ----------
-      function uploadPicture(pic) {
-        // Copy into a power-of-two canvas so mipmaps work everywhere (sharper text)
-        const pot = document.createElement("canvas");
-        pot.width = 2048;
-        pot.height = 1024;
-        const ctx = pot.getContext("2d");
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(pic, 0, 0, pot.width, pot.height);
-        gl.bindTexture(gl.TEXTURE_2D, clothTex);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pot);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        const aniso = gl.getExtension("EXT_texture_filter_anisotropic") ||
-                      gl.getExtension("MOZ_EXT_texture_filter_anisotropic") ||
-                      gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
-        if (aniso) {
-          const maxAniso = gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
-          gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, maxAniso));
-        }
-        hasTex = 1.0;
-      }
-      uploadPicture(img);
-      render();
-
-      canvas.addEventListener("webglcontextlost", (e) => {
-        e.preventDefault();
-        fallback();
-      });
-
-      // ---------- Grab & drag ----------
-      function clientToScreenUnits(clientX, clientY) {
-        const rect = canvas.getBoundingClientRect();
-        // Same units as the projected cloth (zoom already included there)
-        const x = ((clientX - rect.left) / rect.width - view.cx) * view.aspectRatio;
-        const y = view.cy - (clientY - rect.top) / rect.height;
-        return [x, y];
-      }
-
-      function pickPoint(sx, sy) {
-        const maxDist = CFG.grabRadius;
-        let best = null;
-        let bestScore = Infinity;
-        for (let i = 0; i < COUNT; i++) {
-          const px = posX[i], py = posY[i], pz = posZ[i];
-          const qx = R0x * px + R0y * py + R0z * pz;
-          const qy = R1x * px + R1y * py + R1z * pz;
-          const qz = R2x * px + R2y * py + R2z * pz;
-          const scale = CAM / Math.max(CAM - qz, 0.001);
-          const projX = qx * scale * view.zoom;
-          const projY = qy * scale * view.zoom;
-          const dist = Math.hypot(projX - sx, projY - sy);
-          if (dist <= maxDist) {
-            const score = dist - 0.08 * qz;
-            if (score < bestScore) {
-              bestScore = score;
-              best = { index: i, depth: qz, offsetX: projX - sx, offsetY: projY - sy };
-            }
-          }
-        }
-        return best;
-      }
-
-      function computeCarryWeights(grabIdx) {
-        const gx = flatX[grabIdx];
-        const gy = flatY[grabIdx];
-        const radius = CFG.carryRadius * CH;
-        for (let i = 0; i < COUNT; i++) {
-          if (pinned[i]) {
-            carryWeight[i] = 0;
-          } else if (i === grabIdx) {
-            carryWeight[i] = 1;
-          } else {
-            const d = Math.hypot(flatX[i] - gx, flatY[i] - gy) / radius;
-            if (d < 1) {
-              const k = 1 - d * d;
-              carryWeight[i] = k * k;
-            } else {
-              carryWeight[i] = 0;
-            }
-          }
-        }
-      }
-
-      function releaseGrab() {
-        if (!grab.active) return;
-        grab.active = false;
-        grab.pointerId = -1;
-        grab.index = -1;
-        canvas.classList.remove("is-held");
-      }
-
-      // The "chmays.app" button area on the picture (fractions of the image)
-      function isLinkIndex(i) {
-        const u = (i % COLS) / (COLS - 1);
-        const imgY = 1 - Math.floor(i / COLS) / (ROWS - 1);
-        return u > 0.22 && u < 0.78 && imgY > 0.70 && imgY < 0.87;
-      }
-
-      // Tap outside the cloth closes the popup
-      let outsideDown = null;
-      // Quick tap on the button area opens the offer
-      let tapDown = null;
-
-      canvas.addEventListener("pointerdown", (e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        const [sx, sy] = clientToScreenUnits(e.clientX, e.clientY);
-        const hit = pickPoint(sx, sy);
-        if (!hit) {
-          outsideDown = { id: e.pointerId, x: e.clientX, y: e.clientY };
-          return;
-        }
-        outsideDown = null;
-        tapDown = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), index: hit.index };
-        grab.active = true;
-        grab.pointerId = e.pointerId;
-        grab.index = hit.index;
-        grab.depth = hit.depth;
-        grab.offsetX = hit.offsetX;
-        grab.offsetY = hit.offsetY;
-        grab.screenX = sx;
-        grab.screenY = sy;
-        computeCarryWeights(hit.index);
-        canvas.classList.add("is-held");
-        try {
-          canvas.setPointerCapture(e.pointerId);
-        } catch (_) {}
-      });
-
-      canvas.addEventListener("pointermove", (e) => {
-        const [sx, sy] = clientToScreenUnits(e.clientX, e.clientY);
-        if (grab.active && e.pointerId === grab.pointerId) {
-          grab.screenX = sx;
-          grab.screenY = sy;
-        } else if (e.pointerType === "mouse" && !grab.active) {
-          const hit = pickPoint(sx, sy);
-          const onLink = Boolean(hit) && isLinkIndex(hit.index);
-          canvas.classList.toggle("is-link", onLink);
-          canvas.classList.toggle("is-over", Boolean(hit) && !onLink);
-        }
-      });
-
-      canvas.addEventListener("pointerup", (e) => {
-        if (e.pointerId === grab.pointerId) releaseGrab();
-        if (tapDown && tapDown.id === e.pointerId) {
-          const moved = Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y);
-          const quick = performance.now() - tapDown.t < 500;
-          const idx = tapDown.index;
-          tapDown = null;
-          if (moved < 8 && quick && isLinkIndex(idx)) {
-            goToOffer();
-            return;
-          }
-        }
-        if (outsideDown && outsideDown.id === e.pointerId &&
-            Math.hypot(e.clientX - outsideDown.x, e.clientY - outsideDown.y) < 8) {
-          outsideDown = null;
-          closePopup();
-        }
-        outsideDown = null;
-      });
-      canvas.addEventListener("pointercancel", (e) => {
-        outsideDown = null;
-        tapDown = null;
-        if (e.pointerId === grab.pointerId) releaseGrab();
-      });
-      canvas.addEventListener("lostpointercapture", releaseGrab);
-
-      // ---------- Animation loop (only while open) ----------
-      let rafId = null;
-      let lastTime = 0;
-      function tick(now) {
-        rafId = null;
-        if (!isOpen || document.hidden) return;
-        if (!lastTime) lastTime = now;
-        const dt = Math.min((now - lastTime) / 1000, 1 / 30);
-        lastTime = now;
-        if (dt > 0) {
-          const h = dt / CFG.steps;
-          for (let s = 0; s < CFG.steps; s++) stepSub(h);
-          render();
-        }
-        rafId = requestAnimationFrame(tick);
-      }
-      function start() {
-        updateView();
-        render();
-        if (rafId === null) {
-          lastTime = 0;
-          rafId = requestAnimationFrame(tick);
-        }
-      }
-      function stop() {
-        releaseGrab();
-        if (rafId !== null) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      }
-      document.addEventListener("visibilitychange", () => {
-        if (isOpen && !document.hidden) start();
-      });
-
-      return { start, stop };
-    }
-
-    // ---------- Go ----------
-    if (shouldShow()) {
-      // 1. Start loading the picture straight away
-      const picReady = new Promise((resolve, reject) => {
-        const pic = new Image();
-        pic.decoding = "async";
-        pic.onload = () => {
-          const done = () => resolve(pic);
-          if (pic.decode) pic.decode().then(done, done);
-          else done();
-        };
-        pic.onerror = reject;
-        pic.src = IMAGE_URL;
-      });
-      // 2. Wait for the page and the delay
-      const pageReady = new Promise((resolve) => {
-        const begin = () => setTimeout(resolve, DELAY_MS);
-        if (document.readyState === "complete") begin();
-        else window.addEventListener("load", begin, { once: true });
-      });
-      // 3. Build the cloth with the picture already on it, then show it
-      Promise.all([picReady, pageReady]).then(([pic]) => {
-        cloth = initCloth(pic);   // null = no WebGL, plain picture is shown instead
-        if (!cloth) fallback();
-        openPopup();
-      }).catch(() => {
-        // Picture missing: don't show an empty popup
-      });
-    }
-  })();
-</script>
-<!-- ===== end chmays.app promo popup ===== -->
 
 </body>
 </html>
