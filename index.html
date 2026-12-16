@@ -503,7 +503,7 @@ body:has(a:hover) #cur-ring,body:has(button:hover) #cur-ring{border-color:rgba(2
 
 /* section backgrounds: alternate soft grey / white */
 html body section.lt{color:var(--lt-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
-html body #about,html body #services,html body #offer,html body #agent{background:#FAF7F5}
+html body #about,html body #websites,html body #services,html body #offer,html body #agent{background:#FAF7F5}
 html body #apps,html body #contact{background:#ffffff}
 
 /* headings + intro text */
@@ -644,6 +644,7 @@ body{background:#FAF7F5 !important}
   <ul class="nlinks">
     <li><a href="#about">About</a></li>
     <li><a href="#apps">Apps</a></li>
+    <li><a href="#websites">Websites</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#agent">AI Agent</a></li>
     <li><a href="#offer">20% Off</a></li>
@@ -658,6 +659,7 @@ body{background:#FAF7F5 !important}
 <div class="mobile-menu" id="mobileMenu">
   <a href="#about" class="mmlink">About</a>
   <a href="#apps" class="mmlink">Apps</a>
+  <a href="#websites" class="mmlink">Websites</a>
   <a href="#services" class="mmlink">Services</a>
   <a href="#agent" class="mmlink">AI Agent</a>
   <a href="#offer" class="mmlink">20% Off</a>
@@ -824,6 +826,49 @@ body{background:#FAF7F5 !important}
 </section>
 
 <!-- SERVICES -->
+<style>
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.ws-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--lt-line);border-radius:22px;padding:30px 26px;text-decoration:none;color:var(--lt-ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+.ws-card:hover{transform:translateY(-6px);border-color:rgba(190,18,60,.35);box-shadow:0 22px 48px rgba(43,37,39,.12)}
+.ws-badge{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#EF1B49,#be123c);color:#FAF7F5;font-family:'Syne',sans-serif;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ws-card h3{font-family:'Syne',sans-serif;font-size:22px;margin:0 0 4px}
+.ws-url{font-size:13px;color:var(--lt-acc);margin-bottom:12px}
+.ws-card p{font-size:15px;line-height:1.6;color:var(--lt-ink2);margin:0 0 22px;flex:1}
+.ws-go{font-weight:600;font-size:14px;color:#EF1B49}
+@media(max-width:900px){.ws-grid{grid-template-columns:1fr}}
+</style>
+<section class="lt" id="websites">
+  <div class="wrap">
+    <div class="shd rv">
+      <span class="slabel">Selected work</span>
+      <h2 class="stitle">A few of the websites I worked on</h2>
+      <p class="ssub" style="margin-bottom:40px">Just a few examples from my work. I have built more websites and apps for different clients and projects. Tap a card to visit.</p>
+    </div>
+    <div class="ws-grid rv">
+      <a class="ws-card" href="https://shiftdesks.app/" target="_blank" rel="noopener">
+        <div class="ws-badge">S</div>
+        <h3>ShiftDesk</h3>
+        <div class="ws-url">shiftdesks.app</div>
+        <p>Staff scheduling for restaurants. Plan shifts and manage your team, on web and iPhone.</p>
+        <span class="ws-go">Visit website →</span>
+      </a>
+      <a class="ws-card" href="https://casadiscoop.com/" target="_blank" rel="noopener">
+        <div class="ws-badge">C</div>
+        <h3>Casa di Scoop</h3>
+        <div class="ws-url">casadiscoop.com</div>
+        <p>Gelato formulas and calculators for home makers and professionals.</p>
+        <span class="ws-go">Visit website →</span>
+      </a>
+      <a class="ws-card" href="https://gymnest.org/" target="_blank" rel="noopener">
+        <div class="ws-badge">G</div>
+        <h3>GymNest</h3>
+        <div class="ws-url">gymnest.org</div>
+        <p>Gym membership management. Owner app, member app and web dashboard.</p>
+        <span class="ws-go">Visit website →</span>
+      </a>
+    </div>
+  </div>
+</section>
 <section class="lt" id="services">
   <div class="wrap">
     <div class="shd center rv"><span class="slabel" style="display:block;text-align:center">Services</span><h2 class="stitle">What I Can Build</h2><p class="ssub">23 published apps on the App Store, built independently end-to-end. Available for freelance work — fixed price or hourly.</p></div>
@@ -1285,6 +1330,7 @@ body{background:#FAF7F5 !important}
   <ul class="flinks">
     <li><a href="#about">About</a></li>
     <li><a href="#apps">Apps</a></li>
+    <li><a href="#websites">Websites</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#agent">AI Agent</a></li>
     <li><a href="#offer">20% Off</a></li>
