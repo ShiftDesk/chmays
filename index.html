@@ -1625,6 +1625,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
   const TOKEN_URL = WORKER + "/token";
   const CHAT_URL = WORKER + "/chat";
   const MAX_TURNS = 30; // max text messages per visit
+  const BUSY_TODAY = "The assistant is busy today. Please email support@chmays.app.";
 
   const $ = (id) => document.getElementById(id);
   const btn = $("chx-helper"), title = $("chx-title"), sub = $("chx-sub");
@@ -1698,7 +1699,10 @@ document.querySelectorAll('.mmlink').forEach(a => {
         body: JSON.stringify({ input: text, previousChatId: chatId || undefined }),
       });
       typing.remove();
-      if (res.status === 429) {
+      if (res.status === 503) {
+        addMsg("note", BUSY_TODAY);
+        turns--;
+      } else if (res.status === 429) {
         addMsg("note", "Too many messages. Please wait a minute and try again.");
         turns--;
       } else if (!res.ok) {
@@ -1753,6 +1757,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
 
   async function getPass() {
     const res = await fetch(TOKEN_URL, { method: "POST" });
+    if (res.status === 503) throw new Error("daily-limit");
     if (res.status === 429) throw new Error("rate-limited");
     if (!res.ok) throw new Error("token-error " + res.status);
     return res.json(); // { token, assistantId, expiresIn }
@@ -1795,7 +1800,9 @@ document.querySelectorAll('.mmlink').forEach(a => {
     } catch (e) {
       console.error("[chmays helper] failed:", e);
       vapi = null; setCall("idle");
-      if (String(e && e.message).includes("rate-limited")) {
+      if (String(e && e.message).includes("daily-limit")) {
+        addMsg("note", BUSY_TODAY);
+      } else if (String(e && e.message).includes("rate-limited")) {
         addMsg("note", "Too many tries. Please wait a minute, or type your question.");
       } else {
         addMsg("note", "Couldn't start the voice call. You can type your question instead.");
