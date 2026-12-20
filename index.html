@@ -1530,5 +1530,51 @@ document.querySelectorAll('.mmlink').forEach(a => {
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) go(); });
 })();
 </script>
+<!-- chmays.app helper: Vapi voice assistant widget -->
+<script>
+(function (d, t) {
+  var assistant = "0b4e519c-df16-4ac0-a2a5-584772153992"; // chmays.app helper
+  var apiKey = "598d13fd-18d3-4184-952d-0c58b1e2f6bb"; // public key "chmays-website" (never the private key)
+  var buttonConfig = {
+    position: "bottom-right",
+    offset: "28px",
+    width: "56px",
+    height: "56px",
+    idle: {
+      color: "#EF1B49",
+      type: "pill",
+      title: "Questions about our apps?",
+      subtitle: "Talk to the chmays.app AI assistant",
+      icon: "https://unpkg.com/lucide-static@0.321.0/icons/phone.svg"
+    },
+    loading: {
+      color: "#be123c",
+      type: "pill",
+      title: "Connecting...",
+      subtitle: "Please wait",
+      icon: "https://unpkg.com/lucide-static@0.321.0/icons/loader-2.svg"
+    },
+    active: {
+      color: "#9f1239",
+      type: "pill",
+      title: "Call in progress",
+      subtitle: "Tap to end the call",
+      icon: "https://unpkg.com/lucide-static@0.321.0/icons/phone-off.svg"
+    }
+  };
+  var g = d.createElement(t), s = d.getElementsByTagName(t)[0];
+  g.src = "https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js";
+  g.defer = true;
+  g.async = true;
+  s.parentNode.insertBefore(g, s);
+  g.onload = function () {
+    window.vapiInstance = window.vapiSDK.run({
+      apiKey: apiKey,
+      assistant: assistant,
+      config: buttonConfig
+    });
+  };
+})(document, "script");
+</script>
 </body>
 </html>
