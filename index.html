@@ -1532,18 +1532,26 @@ document.querySelectorAll('.mmlink').forEach(a => {
 </script>
 <!-- chmays.app helper: AI assistant (voice + text chat). No API keys here: the Worker keeps them. -->
 <style>
-#chx-helper{position:fixed;right:24px;bottom:24px;z-index:2147483000;display:flex;align-items:center;gap:12px;
-  padding:10px 18px 10px 10px;border:none;border-radius:999px;background:#ffffff;color:#2b2527;
+#chx-helper{position:fixed;right:24px;bottom:24px;z-index:2147483000;display:flex;align-items:center;gap:0;
+  padding:8px;border:none;border-radius:999px;background:#ffffff;color:#2b2527;
   font:600 14px/1.2 'Inter',system-ui,sans-serif;box-shadow:0 10px 30px rgba(239,27,73,.35);cursor:pointer;
-  transition:transform .2s,box-shadow .2s}
-#chx-helper:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(239,27,73,.45)}
-#chx-helper .chx-ic{width:44px;height:44px;border-radius:50%;background:#EF1B49;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+  transition:transform .2s,box-shadow .2s,padding .25s ease,gap .25s ease}
+#chx-helper .chx-ic{width:48px;height:48px;border-radius:50%;background:#EF1B49;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
 #chx-helper .chx-ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#chx-helper .chx-t{display:flex;flex-direction:column;text-align:left}
+#chx-helper .chx-t{display:flex;flex-direction:column;text-align:left;white-space:nowrap;overflow:hidden;
+  max-width:0;opacity:0;transition:max-width .3s ease,opacity .2s ease}
 #chx-helper .chx-t small{font-weight:400;font-size:12px;color:#6b5f63;margin-top:2px}
+/* Show the text on mouse hover, keyboard focus, or while a call is connecting / active */
+#chx-helper:hover,#chx-helper:focus-visible,#chx-helper.is-loading,#chx-helper.is-active{gap:12px;padding:8px 18px 8px 8px}
+#chx-helper:hover .chx-t,#chx-helper:focus-visible .chx-t,#chx-helper.is-loading .chx-t,#chx-helper.is-active .chx-t{max-width:260px;opacity:1}
+#chx-helper:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(239,27,73,.45)}
 #chx-helper.is-loading .chx-ic{background:#be123c;animation:chxPulse 1s infinite}
 #chx-helper.is-active .chx-ic{background:#9f1239}
 @keyframes chxPulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* Touch screens have no hover: keep only the icon there */
+@media (hover:none){#chx-helper:hover{gap:0;padding:8px;transform:none}#chx-helper:hover .chx-t{max-width:0;opacity:0}
+  #chx-helper.is-loading,#chx-helper.is-active{gap:12px;padding:8px 18px 8px 8px}
+  #chx-helper.is-loading .chx-t,#chx-helper.is-active .chx-t{max-width:260px;opacity:1}}
 
 #chx-panel{position:fixed;right:24px;bottom:96px;z-index:2147483001;width:370px;max-width:calc(100vw - 28px);
   height:520px;max-height:calc(100vh - 130px);display:none;flex-direction:column;overflow:hidden;
@@ -1585,6 +1593,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
 #chx-panel input{cursor:text}
 @media(max-width:600px){
   #chx-helper{right:14px;bottom:14px}#chx-helper .chx-t small{display:none}
+  #chx-panel{bottom:86px}
   #chx-panel{right:14px;left:14px;width:auto;max-width:none;bottom:84px;height:72vh;max-height:calc(100vh - 110px)}
 }
 </style>
