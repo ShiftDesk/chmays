@@ -1530,7 +1530,7 @@ document.querySelectorAll('.mmlink').forEach(a => {
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) go(); });
 })();
 </script>
-<!-- chmays.app helper: AI voice assistant button (Vapi Web SDK) -->
+<!-- chmays.app helper: AI assistant (voice + text chat). No API keys here: the Worker keeps them. -->
 <style>
 #chx-helper{position:fixed;right:24px;bottom:24px;z-index:2147483000;display:flex;align-items:center;gap:12px;
   padding:10px 18px 10px 10px;border:none;border-radius:999px;background:#ffffff;color:#2b2527;
@@ -1544,32 +1544,205 @@ document.querySelectorAll('.mmlink').forEach(a => {
 #chx-helper.is-loading .chx-ic{background:#be123c;animation:chxPulse 1s infinite}
 #chx-helper.is-active .chx-ic{background:#9f1239}
 @keyframes chxPulse{0%,100%{opacity:1}50%{opacity:.55}}
-@media(max-width:600px){#chx-helper{right:14px;bottom:14px}#chx-helper .chx-t small{display:none}}
+
+#chx-panel{position:fixed;right:24px;bottom:96px;z-index:2147483001;width:370px;max-width:calc(100vw - 28px);
+  height:520px;max-height:calc(100vh - 130px);display:none;flex-direction:column;overflow:hidden;
+  background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(159,18,57,.28);
+  font:400 14px/1.45 'Inter',system-ui,sans-serif;color:#2b2527}
+#chx-panel.is-open{display:flex;animation:chxIn .18s ease-out}
+@keyframes chxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#chx-panel *{box-sizing:border-box}
+.chx-head{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 18px;background:#EF1B49;color:#fff}
+.chx-head b{font-weight:700;font-size:15px;flex:1}
+.chx-head small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.chx-close{width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.chx-close:hover{background:rgba(255,255,255,.3)}
+.chx-modes{display:flex;gap:8px;padding:12px 14px;background:#fff5f7;border-bottom:1px solid #fde2e8}
+.chx-mode{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:12px;
+  border:1px solid #f9c6d2;background:#fff;color:#be123c;font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer}
+.chx-mode svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chx-mode:hover{background:#fff0f3}
+.chx-mode.is-on{background:#EF1B49;border-color:#EF1B49;color:#fff}
+.chx-mode.is-call{background:#9f1239;border-color:#9f1239;color:#fff}
+.chx-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fffafb}
+.chx-msg{max-width:85%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.chx-msg.bot{align-self:flex-start;background:#fff;border:1px solid #fde2e8;border-bottom-left-radius:5px}
+.chx-msg.me{align-self:flex-end;background:#EF1B49;color:#fff;border-bottom-right-radius:5px}
+.chx-msg.note{align-self:center;max-width:95%;background:#fff0f3;color:#9f1239;font-size:13px;text-align:center;border-radius:12px}
+.chx-typing{display:inline-flex;gap:4px}
+.chx-typing i{width:7px;height:7px;border-radius:50%;background:#f19ab0;animation:chxDot 1s infinite}
+.chx-typing i:nth-child(2){animation-delay:.15s}.chx-typing i:nth-child(3){animation-delay:.3s}
+@keyframes chxDot{0%,100%{opacity:.3}50%{opacity:1}}
+.chx-form{display:flex;gap:8px;padding:12px;border-top:1px solid #fde2e8;background:#fff}
+.chx-form input{flex:1;min-width:0;padding:11px 14px;border:1px solid #f9c6d2;border-radius:999px;outline:none;
+  font:400 16px 'Inter',system-ui,sans-serif;color:#2b2527;background:#fff;cursor:text}
+.chx-form input:focus{border-color:#EF1B49;box-shadow:0 0 0 3px rgba(239,27,73,.12)}
+.chx-send{width:44px;height:44px;flex:0 0 44px;border:none;border-radius:50%;background:#EF1B49;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chx-send:disabled{background:#f4a3b5;cursor:default}
+.chx-send svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chx-foot{padding:0 14px 10px;font-size:11px;color:#9a8b90;text-align:center;background:#fff}
+#chx-panel button,#chx-panel input{cursor:pointer}
+#chx-panel input{cursor:text}
+@media(max-width:600px){
+  #chx-helper{right:14px;bottom:14px}#chx-helper .chx-t small{display:none}
+  #chx-panel{right:14px;left:14px;width:auto;max-width:none;bottom:84px;height:72vh;max-height:calc(100vh - 110px)}
+}
 </style>
-<button id="chx-helper" type="button" aria-label="Talk to the chmays.app AI assistant">
-  <span class="chx-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-  <span class="chx-t"><span id="chx-title">Questions about our apps?</span><small id="chx-sub">Talk to the chmays.app AI assistant</small></span>
+
+<div id="chx-panel" role="dialog" aria-label="chmays.app AI assistant">
+  <div class="chx-head">
+    <b>chmays.app assistant<small>AI assistant · answers about our apps &amp; services</small></b>
+    <button class="chx-close" id="chx-close" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="chx-modes">
+    <button class="chx-mode" id="chx-talk" type="button">
+      <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
+      <span id="chx-talk-label">Talk</span>
+    </button>
+    <button class="chx-mode is-on" id="chx-type" type="button">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Type</span>
+    </button>
+  </div>
+  <div class="chx-msgs" id="chx-msgs" aria-live="polite"></div>
+  <form class="chx-form" id="chx-form" autocomplete="off">
+    <input id="chx-input" type="text" maxlength="500" placeholder="Type your question..." aria-label="Your message">
+    <button class="chx-send" id="chx-send" type="submit" aria-label="Send">
+      <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </form>
+  <div class="chx-foot">You're talking to an AI. Please don't share private info.</div>
+</div>
+
+<button id="chx-helper" type="button" aria-label="Open the chmays.app AI assistant" aria-controls="chx-panel" aria-expanded="false">
+  <span class="chx-ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+  <span class="chx-t"><span id="chx-title">Questions about our apps?</span><small id="chx-sub">Chat or talk with our AI assistant</small></span>
 </button>
+
 <script type="module">
-  // No API key here. The page asks the chmays-helper-token Worker for a short-lived pass for each call.
-  const TOKEN_URL = "https://chmays-helper-token.runzone5.workers.dev/token";
+  // No API key here. The page asks the chmays-helper-token Worker for everything.
+  const WORKER = "https://chmays-helper-token.runzone5.workers.dev";
+  const TOKEN_URL = WORKER + "/token";
+  const CHAT_URL = WORKER + "/chat";
+  const MAX_TURNS = 30; // max text messages per visit
 
-  const btn = document.getElementById("chx-helper");
-  const title = document.getElementById("chx-title");
-  const sub = document.getElementById("chx-sub");
-  let VapiClass = null;
-  let vapi = null;
-  let state = "idle";
+  const $ = (id) => document.getElementById(id);
+  const btn = $("chx-helper"), title = $("chx-title"), sub = $("chx-sub");
+  const panel = $("chx-panel"), msgs = $("chx-msgs"), form = $("chx-form");
+  const input = $("chx-input"), send = $("chx-send");
+  const talkBtn = $("chx-talk"), talkLabel = $("chx-talk-label"), typeBtn = $("chx-type");
 
-  function setState(s, t, st) {
-    state = s;
-    btn.classList.remove("is-loading", "is-active");
-    if (s !== "idle") btn.classList.add("is-" + s);
-    title.textContent = t;
-    sub.textContent = st;
+  let VapiClass = null, vapi = null, callState = "idle";
+  let chatId = null, turns = 0, sending = false, greeted = false;
+
+  // Some in-app browsers (Google app, Instagram, Facebook, TikTok...) block the microphone
+  const ua = navigator.userAgent || "";
+  const inAppBrowser = /GSA\/|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|LinkedInApp|Twitter/i.test(ua);
+
+  // ---------- panel ----------
+  function openPanel() {
+    panel.classList.add("is-open");
+    btn.setAttribute("aria-expanded", "true");
+    if (!greeted) {
+      greeted = true;
+      addMsg("bot", "Hi! 👋 I'm the chmays.app assistant. Ask me about our apps, websites, services or prices. You can type here, or tap Talk to speak.");
+    }
+    if (window.matchMedia("(min-width: 601px)").matches) input.focus();
   }
-  function idle() { setState("idle", "Questions about our apps?", "Talk to the chmays.app AI assistant"); }
-  function fail(t, st) { setState("idle", t, st); setTimeout(idle, 6000); }
+  function closePanel() {
+    panel.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+  btn.addEventListener("click", () => {
+    panel.classList.contains("is-open") ? closePanel() : openPanel();
+  });
+  $("chx-close").addEventListener("click", closePanel);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+  typeBtn.addEventListener("click", () => input.focus());
+
+  function addMsg(kind, text) {
+    const el = document.createElement("div");
+    el.className = "chx-msg " + kind;
+    el.textContent = text; // textContent only: never inject HTML
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+  function addTyping() {
+    const el = document.createElement("div");
+    el.className = "chx-msg bot";
+    el.innerHTML = '<span class="chx-typing"><i></i><i></i><i></i></span>';
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+    return el;
+  }
+
+  // ---------- text chat ----------
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || sending) return;
+    if (turns >= MAX_TURNS) {
+      addMsg("note", "This chat has reached its limit. For more help, email support@chmays.app.");
+      return;
+    }
+    turns++;
+    input.value = "";
+    addMsg("me", text);
+    sending = true; send.disabled = true;
+    const typing = addTyping();
+    try {
+      const res = await fetch(CHAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ input: text, previousChatId: chatId || undefined }),
+      });
+      typing.remove();
+      if (res.status === 429) {
+        addMsg("note", "Too many messages. Please wait a minute and try again.");
+        turns--;
+      } else if (!res.ok) {
+        console.error("[chmays helper] chat error", res.status);
+        addMsg("note", "Sorry, something went wrong. Please try again or email support@chmays.app.");
+        turns--;
+      } else {
+        const data = await res.json();
+        if (data.chatId) chatId = data.chatId;
+        addMsg("bot", data.reply || "Sorry, I couldn't answer that.");
+      }
+    } catch (err) {
+      typing.remove();
+      console.error("[chmays helper] chat failed", err);
+      addMsg("note", "Couldn't connect. Check your internet and try again.");
+      turns--;
+    } finally {
+      sending = false; send.disabled = false;
+      input.focus();
+    }
+  });
+
+  // ---------- voice call ----------
+  function setCall(s) {
+    callState = s;
+    btn.classList.remove("is-loading", "is-active");
+    talkBtn.classList.remove("is-call");
+    if (s === "loading") {
+      btn.classList.add("is-loading");
+      talkLabel.textContent = "Connecting...";
+      title.textContent = "Connecting...";
+      sub.textContent = "Allow the microphone if asked";
+    } else if (s === "active") {
+      btn.classList.add("is-active");
+      talkBtn.classList.add("is-call");
+      talkLabel.textContent = "End call";
+      title.textContent = "Call in progress";
+      sub.textContent = "Tap End call to stop";
+    } else {
+      talkLabel.textContent = "Talk";
+      title.textContent = "Questions about our apps?";
+      sub.textContent = "Chat or talk with our AI assistant";
+    }
+  }
 
   async function loadVapi() {
     if (VapiClass) return VapiClass;
@@ -1586,32 +1759,46 @@ document.querySelectorAll('.mmlink').forEach(a => {
   }
 
   async function startCall() {
-    setState("loading", "Connecting...", "Allow the microphone if asked");
+    setCall("loading");
     const [Vapi, pass] = await Promise.all([loadVapi(), getPass()]);
     vapi = new Vapi(pass.token); // fresh instance with a fresh pass for every call
-    vapi.on("call-start", () => { console.log("[chmays helper] call started"); setState("active", "Call in progress", "Tap to end the call"); });
-    vapi.on("call-end", () => { console.log("[chmays helper] call ended"); vapi = null; idle(); });
-    vapi.on("error", (e) => { console.error("[chmays helper] error:", e); vapi = null; fail("Couldn't connect", "Please try again or email support@chmays.app"); });
+    vapi.on("call-start", () => {
+      console.log("[chmays helper] call started");
+      setCall("active");
+      addMsg("note", "🎤 Voice call started. Speak now.");
+    });
+    vapi.on("call-end", () => {
+      console.log("[chmays helper] call ended");
+      vapi = null; setCall("idle");
+      addMsg("note", "Call ended. You can keep typing here.");
+    });
+    vapi.on("error", (e) => {
+      console.error("[chmays helper] error:", e);
+      vapi = null; setCall("idle");
+      addMsg("note", "Couldn't start the voice call. You can type your question instead.");
+    });
     await vapi.start(pass.assistantId);
   }
 
-  btn.addEventListener("click", async () => {
-    console.log("[chmays helper] button clicked, state:", state);
+  talkBtn.addEventListener("click", async () => {
+    if (callState === "loading") return;
+    if (callState === "active" && vapi) {
+      vapi.stop(); vapi = null; setCall("idle");
+      return;
+    }
+    if (inAppBrowser) {
+      addMsg("note", "Voice doesn't work inside this app's browser. Open chmays.app in Safari or Chrome to talk, or just type your question here.");
+      return;
+    }
     try {
-      if (state === "idle") {
-        await startCall();
-      } else if (vapi) {
-        vapi.stop();
-        vapi = null;
-        idle();
-      }
+      await startCall();
     } catch (e) {
       console.error("[chmays helper] failed:", e);
-      vapi = null;
+      vapi = null; setCall("idle");
       if (String(e && e.message).includes("rate-limited")) {
-        fail("Too many tries", "Please wait a minute and try again");
+        addMsg("note", "Too many tries. Please wait a minute, or type your question.");
       } else {
-        fail("Couldn't connect", "Please try again or email support@chmays.app");
+        addMsg("note", "Couldn't start the voice call. You can type your question instead.");
       }
     }
   });
